@@ -1,115 +1,51 @@
-
 const $=s=>document.querySelector(s);
 const ranks=['A','K','Q','J','T','9','8','7','6','5','4','3','2'];
-const suits=[['s','♠'],['h','♥'],['d','♦'],['c','♣']];
-let db;
+const rankValue={2:2,3:3,4:4,5:5,6:6,7:7,8:8,9:9,T:10,J:11,Q:12,K:13,A:14};
+const suits=[['s','♠'],['h','♥'],['d','♦'],['c','♣']]; const suitName={s:'Pik',h:'Herz',d:'Karo',c:'Kreuz'}; let db;
+const cardIds=['#card1','#card2','#flop1','#flop2','#flop3','#turn','#river'];
+function cardText(c){return c?c[0]+suits.find(x=>x[0]===c[1])[1]:''}
+function fillCards(){for(const id of cardIds){const el=$(id);el.innerHTML='<option value="">–</option>';for(const r of ranks)for(const [s,sym]of suits)el.add(new Option(r+sym,r+s));}}
+function fillPlayers(){const p=$('#players');for(let n=2;n<=10;n++)p.add(new Option(n,n));p.value=8;refreshSeats()}
+function refreshSeats(){const n=+$('#players').value;for(const id of['#dealer','#heroSeat']){const e=$(id),old=+e.value||1;e.innerHTML='';for(let i=1;i<=n;i++)e.add(new Option('Platz '+i,i));e.value=Math.min(old,n)}if(+$('#dealer').value===+$('#heroSeat').value&&n>1)$('#heroSeat').value=2;updatePosition()}
+const posNames={2:['BTN/SB','BB'],3:['BTN','SB','BB'],4:['BTN','SB','BB','CO'],5:['BTN','SB','BB','UTG','CO'],6:['BTN','SB','BB','UTG','HJ','CO'],7:['BTN','SB','BB','UTG','MP','HJ','CO'],8:['BTN','SB','BB','UTG','UTG+1','MP','HJ','CO'],9:['BTN','SB','BB','UTG','UTG+1','MP','LJ','HJ','CO'],10:['BTN','SB','BB','UTG','UTG+1','UTG+2','MP','LJ','HJ','CO']};
+function position(){const n=+$('#players').value,d=+$('#dealer').value,h=+$('#heroSeat').value;return posNames[n][(h-d+n)%n]}function updatePosition(){$('#position').textContent='Position: '+position()}
+function groupFor(p){if(['UTG','UTG+1','UTG+2'].includes(p))return'early';if(['MP','LJ'].includes(p))return'middle';if(p==='HJ')return'hijack';if(p==='CO')return'cutoff';if(p.includes('BTN'))return'button';if(p==='SB')return'smallBlind';return'bigBlind'}
+function handClass(a,b){if(a[0]===b[0])return a[0]+b[0];const ia=ranks.indexOf(a[0]),ib=ranks.indexOf(b[0]);return(ia<ib?a[0]+b[0]:b[0]+a[0])+(a[1]===b[1]?'s':'o')}
+function expand(t){t=t.trim();const out=new Set();if(!t)return out;const plus=t.endsWith('+');if(plus)t=t.slice(0,-1);if(t.length===2&&t[0]===t[1]){for(let x=ranks.indexOf(t[0]);x>=0;x--)out.add(ranks[x]+ranks[x]);return out}out.add(t);if(plus){const ia=ranks.indexOf(t[0]),ib=ranks.indexOf(t[1]);for(let j=ib;j>ia;j--)out.add(t[0]+ranks[j]+t[2])}return out}
+function inRange(h,n){const set=new Set();n.split(',').forEach(t=>expand(t).forEach(x=>set.add(x)));return set.has(h)}function bucket(s){return db.buckets.find(x=>s>=x.min)}
+function straightHigh(vals){const u=[...new Set(vals)].sort((a,b)=>a-b);if(u.includes(14))u.unshift(1);let run=1,best=0;for(let i=1;i<u.length;i++){if(u[i]===u[i-1]+1){run++;if(run>=5)best=u[i]}else run=1}return best}
+function evaluate(cards){const vals=cards.map(c=>rankValue[c[0]]),counts={},sc={};cards.forEach(c=>{counts[rankValue[c[0]]]=(counts[rankValue[c[0]]]||0)+1;(sc[c[1]]??=[]).push(rankValue[c[0]])});let sf=0,flushSuit='';for(const s in sc)if(sc[s].length>=5){flushSuit=s;sf=Math.max(sf,straightHigh(sc[s]))}const groups=Object.entries(counts).map(([v,n])=>[+v,n]).sort((a,b)=>b[1]-a[1]||b[0]-a[0]);const sh=straightHigh(vals);if(sf)return{rank:8,name:sf===14?'Royal Flush':'Straight Flush'};if(groups[0][1]===4)return{rank:7,name:'Vierling'};if(groups[0][1]>=3&&groups.some((g,i)=>i>0&&g[1]>=2))return{rank:6,name:'Full House'};if(flushSuit)return{rank:5,name:'Flush'};if(sh)return{rank:4,name:'Straße'};if(groups[0][1]===3)return{rank:3,name:'Drilling'};if(groups.filter(g=>g[1]>=2).length>=2)return{rank:2,name:'Zwei Paare'};if(groups[0][1]===2)return{rank:1,name:'Ein Paar'};return{rank:0,name:'High Card'}}
+function detectDraws(cards,street){if(street==='river')return[];const ds=[];const sc={};cards.forEach(c=>sc[c[1]]=(sc[c[1]]||0)+1);const fs=Object.entries(sc).find(x=>x[1]===4);if(fs)ds.push({name:'Flush Draw',explain:`Vier Karten in ${suitName[fs[0]]}; eine weitere ${suitName[fs[0]]}-Karte macht den Flush.`});const vals=[...new Set(cards.map(c=>rankValue[c[0]]))];if(vals.includes(14))vals.push(1);let open=false,gut=false;for(let start=1;start<=10;start++){const seq=[start,start+1,start+2,start+3,start+4],missing=seq.filter(v=>!vals.includes(v));if(missing.length===1){const m=missing[0];if(m===start||m===start+4)open=true;else gut=true}}if(open)ds.push({name:'Open Ended Straight Draw (OESD)',explain:'Vier verbundene Werte; grundsätzlich können zwei verschiedene Kartenwerte die Straße schließen.'});else if(gut)ds.push({name:'Gutshot',explain:'Eine Lücke innerhalb der möglichen Straße; grundsätzlich schließt nur ein Kartenwert die Lücke.'});const board=cards.slice(2);if(street==='flop'&&board.length===3&&cards.slice(0,2).every(c=>rankValue[c[0]]>Math.max(...board.map(c=>rankValue[c[0]]))))ds.push({name:'Zwei Overcards',explain:'Beide Hole Cards sind höher als jede Flopkarte. Ein Paar wäre eine Verbesserung, aber nicht sicher die beste Hand.'});if(ds.some(d=>d.name==='Flush Draw')&&ds.some(d=>d.name.includes('Straight Draw')||d.name==='Gutshot'))ds.unshift({name:'Combo Draw',explain:'Flush Draw und Straight Draw gleichzeitig. Überschneidende Outs dürfen nur einmal gezählt werden.'});return ds}
+function boardState(){const hole=[$('#card1').value,$('#card2').value],flop=[$('#flop1').value,$('#flop2').value,$('#flop3').value],turn=$('#turn').value,river=$('#river').value;if(hole.some(x=>!x))return{error:'Bitte beide Hole Cards auswählen.'};const flopCount=flop.filter(Boolean).length;if(flopCount>0&&flopCount<3)return{error:'Für den Flop bitte genau drei Karten auswählen.'};if(turn&&flopCount<3)return{error:'Turn kann erst nach einem vollständigen Flop eingegeben werden.'};if(river&&!turn)return{error:'River kann erst nach dem Turn eingegeben werden.'};const all=[...hole,...flop,turn,river].filter(Boolean);if(new Set(all).size!==all.length)return{error:'Jede Karte darf nur einmal vorkommen.'};const street=river?'river':turn?'turn':flopCount===3?'flop':'preflop';return{hole,board:[...flop,turn,river].filter(Boolean),all,street}}
+function exactOdds(outs,street){if(street==='flop'){const n=47;return{next:outs/n*100,byRiver:(1-(n-outs)/n*((n-1-outs)/(n-1)))*100}}if(street==='turn')return{next:outs/46*100};return{next:0}}
+function postflopAnalysis(st){const current=evaluate(st.all),deck=[];for(const r of ranks)for(const[s]of suits){const c=r+s;if(!st.all.includes(c))deck.push(c)}const outs=deck.filter(c=>evaluate([...st.all,c]).rank>current.rank);const draws=detectDraws(st.all,st.street),odds=exactOdds(outs.length,st.street);const streetName={flop:'Flop',turn:'Turn',river:'River'}[st.street];let html=`<h2>${streetName}: ${current.name}</h2><p>${st.board.map(cardText).map(x=>`<span class="badge">${x}</span>`).join('')}</p>`;if(draws.length)html+=`<h3>Draws</h3>${draws.map(d=>`<p><b>${d.name}</b>: ${d.explain}</p>`).join('')}`;else html+='<p><b>Draws:</b> Kein typischer Flush- oder Straight-Draw erkannt.</p>';if(st.street!=='river'){html+=`<h3>Verbesserungs-Outs: ${outs.length}</h3><p class="outs-list">${outs.length?outs.map(cardText).join(', '):'Keine direkte Verbesserung in eine höhere Handkategorie erkannt.'}</p><p class="reason">Chance auf der nächsten Karte: <b>${odds.next.toFixed(1)} %</b>${st.street==='flop'?` · Bis zum River, falls du beide Karten sicher siehst: <b>${odds.byRiver.toFixed(1)} %</b>`:''}.</p><p class="warning"><b>Wichtig:</b> Das sind Verbesserungs-Outs. Ein Out kann „dirty“ sein, also auch einem Gegner helfen. Die App kennt die gegnerischen Karten nicht.</p>`}else html+='<p class="reason">Am River kommen keine weiteren Karten. Deshalb gibt es keine weiteren Outs.</p>';html+='<p class="reason"><b>Made Hand:</b> deine bereits fertige Hand. <b>Draw:</b> eine noch unvollständige Hand, die sich mit passenden Karten verbessern kann.</p>';const r=$('#result');r.hidden=false;r.className='card result mixed';r.innerHTML=html;r.scrollIntoView({behavior:'smooth',block:'start'})}
+function preflop(st){const a=st.hole[0],b=st.hole[1],hand=handClass(a,b),pos=position(),group=groupFor(pos),stack=Math.max(1,Math.min(500,Number($('#stack').value)||1)),buck=bucket(stack),act=$('#action').value;let title='FOLD',kind='fold',detail='Außerhalb der konservativen Standardrange.';if(group==='bigBlind'&&act==='firstIn'){title='KEINE AKTION NÖTIG';kind='mixed';detail='Wenn alle gefoldet haben, gehört der Pot bereits dem Big Blind.'}else if(act==='firstIn'&&inRange(hand,buck.opens[group]||'')){title=stack<10?'ALL-IN / RAISE':'RAISE';kind='raise';detail='Die Hand liegt in der vereinfachten First-in-Range.'}else if(['raise','allIn'].includes(act)&&inRange(hand,db.response.threeBetValue)){title=act==='allIn'?'CALL / RE-RAISE':'3-BET FOR VALUE';kind='raise';detail='Premiumbereich der vereinfachten Antwort-Range.'}else if(act==='raise'&&inRange(hand,db.response.callVsRaise)){title='CALL / SITUATIONSABHÄNGIG';kind='call';detail='Gegen ein normales Raise kann die Hand häufig weiterspielen.'}else if(act==='threeBet'&&inRange(hand,db.response.continueVsThreeBet)){title='WEITERSPIELEN';kind='raise';detail='Starker Continue-Bereich gegen eine 3-Bet.'}const r=$('#result');r.hidden=false;r.className='card result '+kind;r.innerHTML=`<h2>${title}</h2><p><span class="badge">${hand}</span><span class="badge">${pos}</span><span class="badge">${stack} BB</span></p><p class="reason">${detail}</p><p class="warning"><b>First-in:</b> Alle Spieler vor dir haben gefoldet. <b>3-Bet:</b> die erneute Erhöhung nach einem ersten Raise.</p>`;r.scrollIntoView({behavior:'smooth',block:'start'})}
+function analyse(){const st=boardState();$('#cardError').textContent=st.error||'';if(st.error)return;st.street==='preflop'?preflop(st):postflopAnalysis(st)}
+async function start(){try{db=await fetch('ranges.json').then(r=>r.json())}catch(e){alert('ranges.json konnte nicht geladen werden.')}fillCards();fillPlayers();$('#players').addEventListener('change',refreshSeats);$('#dealer').addEventListener('change',updatePosition);$('#heroSeat').addEventListener('change',updatePosition);$('#analyse').addEventListener('click',analyse)}start();
 
-function fillCards(){
-  for(const id of ['#card1','#card2']){
-    const el=$(id); el.innerHTML='<option value="">Karte wählen</option>';
-    for(const r of ranks) for(const [s,sym] of suits){
-      const o=document.createElement('option'); o.value=r+s; o.textContent=r+sym; el.appendChild(o);
-    }
-  }
+// V3 navigation and tournament planner
+const CHIP_CASE=[{v:1000,n:200},{v:5000,n:100},{v:10000,n:100},{v:25000,n:100},{v:100000,n:100},{v:250000,n:30},{v:500000,n:20},{v:1000000,n:10}];
+function showPage(id){$('#home').hidden=!!id;document.querySelectorAll('.page').forEach(p=>p.hidden=p.id!==id);window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));document.querySelectorAll('.back').forEach(b=>b.addEventListener('click',()=>showPage('')));
+$('#pRebuy').addEventListener('change',()=>{$('#rebuyCountWrap').hidden=$('#pRebuy').value!=='yes'});
+function formatNum(n){return new Intl.NumberFormat('de-DE').format(n)}
+function allocation(rebuy){return rebuy?[{v:1000,q:10},{v:5000,q:4},{v:10000,q:5},{v:25000,q:4},{v:100000,q:1}]:[{v:1000,q:20},{v:5000,q:6},{v:10000,q:5},{v:25000,q:4},{v:100000,q:3}]}
+const BLINDS=[[1000,2000],[2000,4000],[3000,6000],[5000,10000],[10000,20000],[15000,30000],[25000,50000],[50000,100000],[75000,150000],[100000,200000],[150000,300000],[250000,500000],[500000,1000000],[750000,1500000],[1000000,2000000],[1500000,3000000],[2500000,5000000]];
+function makePlan(){
+ const players=Math.max(2,Math.min(10,+$('#pPlayers').value||2)),hours=Math.max(1,Math.min(10,+$('#pHours').value||4)),rebuy=$('#pRebuy').value==='yes';let expected=rebuy?Math.max(0,Math.min(players,+$('#pRebuys').value||0)):0;
+ const alloc=allocation(rebuy),stack=alloc.reduce((s,x)=>s+x.v*x.q,0),entries=players+expected,totalChips=stack*entries;
+ let endIndex=BLINDS.findIndex(x=>x[1]>=totalChips*.06);if(endIndex<8)endIndex=8;if(endIndex<0)endIndex=BLINDS.length-1;const levels=BLINDS.slice(0,endIndex+1);
+ const breaks=Math.floor((levels.length-1)/4),breakMin=breaks*10,levelMin=Math.max(8,Math.floor((hours*60-breakMin)/levels.length));
+ let elapsed=0,rows='';levels.forEach((b,i)=>{const change=[];if(b[0]>=10000&&BLINDS[i-1]?.[0]<10000)change.push('1.000er gegen größere Chips tauschen');if(b[0]>=50000&&BLINDS[i-1]?.[0]<50000)change.push('5.000er und 10.000er herausnehmen');if(b[0]>=250000&&BLINDS[i-1]?.[0]<250000)change.push('25.000er und 100.000er herausnehmen');rows+=`<tr><td>${i+1}</td><td>${elapsed}–${elapsed+levelMin} Min.</td><td>${formatNum(b[0])} / ${formatNum(b[1])}</td><td>${change.join('; ')||'–'}</td></tr>`;elapsed+=levelMin;if((i+1)%4===0&&i<levels.length-1){rows+=`<tr><td>Pause</td><td>${elapsed}–${elapsed+10} Min.</td><td>10 Minuten</td><td>Chipwechsel durchführen</td></tr>`;elapsed+=10}});
+ const needed=CHIP_CASE.map(c=>{const q=alloc.find(a=>a.v===c.v)?.q||0;return{...c,used:q*players,reserve:c.n-q*players}});
+ const stackRows=alloc.map(x=>`<tr><td>${formatNum(x.v)}</td><td>${x.q}</td><td>${formatNum(x.v*x.q)}</td></tr>`).join('');const caseRows=needed.map(x=>`<tr><td>${formatNum(x.v)}</td><td>${x.n}</td><td>${x.used}</td><td>${x.reserve}</td></tr>`).join('');
+ const pot=entries*5;let payouts;if(players>=7)payouts=[['1. Platz',pot-15],['2. Platz',10],['3. Platz',5]];else payouts=[['1. Platz',pot-5],['2. Platz',5]];const payoutText=payouts.map(x=>`<b>${x[0]}:</b> ${x[1].toFixed(2).replace('.',',')} €`).join(' · ');
+ const r=$('#planResult');r.hidden=false;r.innerHTML=`<h2>Dein Turnierplan</h2><p><span class="badge">${players} Spieler</span><span class="badge">${hours} Std.</span><span class="badge">${rebuy?'Rebuy ja':'Rebuy nein'}</span></p><h3>Startstack je Spieler: ${formatNum(stack)}</h3><div class="scroll"><table><thead><tr><th>Chipwert</th><th>Anzahl</th><th>Summe</th></tr></thead><tbody>${stackRows}</tbody></table></div><p class="warning"><b>Starting Stack:</b> Die Gesamtzahl der Turnierpunkte, die jeder zu Beginn erhält. Rebuys erhalten denselben Stack.</p><h3>Chipkoffer nach Ausgabe der Startstacks</h3><div class="scroll"><table><thead><tr><th>Wert</th><th>Vorhanden</th><th>Ausgegeben</th><th>Reserve</th></tr></thead><tbody>${caseRows}</tbody></table></div><p>${rebuy?`Der Koffer ist mit dieser Verteilung für höchstens einen Rebuy pro Spieler reserviert. Für die Preisgeldvorschau wurden ${expected} Rebuys angenommen.`:'Da kein Rebuy vorgesehen ist, werden größere Chips bereits in den Startstacks verteilt.'}</p><h3>Blind- und Wechselplan</h3><p>Leveldauer: <b>${levelMin} Minuten</b>. Geplantes Ende nach ungefähr <b>${Math.floor(elapsed/60)} Std. ${elapsed%60} Min.</b></p><div class="scroll"><table><thead><tr><th>Level</th><th>Zeit ab Start</th><th>SB / BB</th><th>Chipwechsel</th></tr></thead><tbody>${rows}</tbody></table></div><p class="warning"><b>Color-up / Chipwechsel:</b> Kleine Werte werden wertgleich in größere Chips getauscht. Restchips nicht einfach wegnehmen; vereinbart vorher eine faire Rundungs- oder Chip-Race-Regel.</p><h3>Preisgeldvorschau</h3><p class="payout">Gesamttopf: <b>${pot.toFixed(2).replace('.',',')} €</b><br>${payoutText}</p><p class="help">Auszahlungsregel in dieser Version: Ab 7 Spielern drei Plätze; unter 7 Spielern zwei Plätze. Jeder Start und jeder erwartete Rebuy zählt mit 5 € zum Topf.</p>`;r.scrollIntoView({behavior:'smooth'})
 }
-function fillPlayers(){
-  const p=$('#players'); for(let n=2;n<=10;n++) p.add(new Option(n,n)); p.value=8; refreshSeats();
-}
-function refreshSeats(){
-  const n=+$('#players').value;
-  for(const id of ['#dealer','#heroSeat']){
-    const e=$(id), old=+e.value||1; e.innerHTML='';
-    for(let i=1;i<=n;i++) e.add(new Option('Platz '+i,i)); e.value=Math.min(old,n);
-  }
-  if(+$('#dealer').value===+$('#heroSeat').value && n>1) $('#heroSeat').value=2;
-  updatePosition();
-}
-const preflopNames={
-  2:['BTN/SB','BB'],
-  3:['BTN','SB','BB'],
-  4:['BTN','SB','BB','CO'],
-  5:['BTN','SB','BB','UTG','CO'],
-  6:['BTN','SB','BB','UTG','HJ','CO'],
-  7:['BTN','SB','BB','UTG','MP','HJ','CO'],
-  8:['BTN','SB','BB','UTG','UTG+1','MP','HJ','CO'],
-  9:['BTN','SB','BB','UTG','UTG+1','MP','LJ','HJ','CO'],
-  10:['BTN','SB','BB','UTG','UTG+1','UTG+2','MP','LJ','HJ','CO']
-};
-function position(){
-  const n=+$('#players').value,d=+$('#dealer').value,h=+$('#heroSeat').value;
-  const offset=(h-d+n)%n; return preflopNames[n][offset];
-}
-function updatePosition(){ $('#position').textContent='Position: '+position(); }
-function groupFor(pos){
-  if(['UTG','UTG+1','UTG+2'].includes(pos)) return 'early';
-  if(['MP','LJ'].includes(pos)) return 'middle';
-  if(pos==='HJ') return 'hijack'; if(pos==='CO') return 'cutoff';
-  if(pos.includes('BTN')) return 'button'; if(pos==='SB') return 'smallBlind'; return 'bigBlind';
-}
-function handClass(a,b){
-  const ra=a[0],rb=b[0]; if(ra===rb) return ra+rb;
-  const ia=ranks.indexOf(ra),ib=ranks.indexOf(rb); const hi=ia<ib?ra:rb, lo=ia<ib?rb:ra;
-  return hi+lo+(a[1]===b[1]?'s':'o');
-}
-function expand(token){
-  token=token.trim(); const out=new Set(); if(!token) return out;
-  const plus=token.endsWith('+'); if(plus) token=token.slice(0,-1);
-  if(token.length===2 && token[0]===token[1]){
-    let i=ranks.indexOf(token[0]); for(let x=i;x>=0;x--) out.add(ranks[x]+ranks[x]); return out;
-  }
-  const a=token[0],b=token[1],type=token[2]; out.add(token);
-  if(plus){
-    const ia=ranks.indexOf(a), ib=ranks.indexOf(b);
-    for(let j=ib;j>ia;j--) out.add(a+ranks[j]+type);
-  }
-  return out;
-}
-function inRange(hand,notation){ const set=new Set(); notation.split(',').forEach(t=>expand(t).forEach(x=>set.add(x))); return set.has(hand); }
-function bucket(stack){ return db.buckets.find(x=>stack>=x.min); }
-function sizing(stack,act){
-  if(stack<10) return 'All-in als vereinfachte Shortstack-Linie';
-  if(act==='limpers') return 'ca. 3 BB + 1 BB je Limper';
-  return stack<20?'ca. 2–2,2 BB':'ca. 2,2–2,5 BB';
-}
-function render(kind,title,hand,pos,stack,b,detail,tip){
-  const r=$('#result'); r.hidden=false; r.className='card result '+kind;
-  r.innerHTML=`<h2>${title}</h2><p><span class="badge">${hand}</span><span class="badge">${pos}</span><span class="badge">${stack} BB</span><span class="badge">${b.name}</span></p><p class="reason">${detail}</p><p class="warning"><b>Lernhinweis:</b> ${tip}</p>`;
-  r.scrollIntoView({behavior:'smooth',block:'start'});
-}
-function analyse(){
-  const a=$('#card1').value,bcard=$('#card2').value,err=$('#cardError'); err.textContent='';
-  if(!a||!bcard){err.textContent='Bitte beide Karten auswählen.';return}
-  if(a===bcard){err.textContent='Dieselbe Karte kann nicht zweimal gewählt werden.';return}
-  const hand=handClass(a,bcard),pos=position(),group=groupFor(pos),stack=Math.max(1,Math.min(500,Number($('#stack').value)||1));
-  const buck=bucket(stack),act=$('#action').value,vill=$('#villain').value;
-  if(group==='bigBlind'&&act==='firstIn'){render('mixed','KEINE AKTION NÖTIG',hand,pos,stack,buck,'Wenn alle anderen gefoldet haben, gehört der Pot bereits dem Big Blind.','Prüfe, ob die ausgewählte Action wirklich zur Position passt.');return}
-  if(act==='firstIn'){
-    const ok=inRange(hand,buck.opens[group]||'');
-    if(ok) render('raise',stack<10?'ALL-IN / RAISE':'RAISE',hand,pos,stack,buck,`Die Hand liegt in der vereinfachten First-in-Range. Empfohlenes Sizing: ${sizing(stack,act)}.`,'First-in bedeutet: Vor dir hat niemand gelimpt oder geraist.');
-    else render('fold','FOLD',hand,pos,stack,buck,'Die Hand liegt außerhalb der konservativen Opening-Range für diese Position und Stackgruppe.','Nicht aus Langeweile eröffnen. Dieselbe Hand kann am Button spielbar und UTG ein Fold sein.');
-    return;
-  }
-  if(act==='limpers'){
-    const iso=inRange(hand,buck.opens[group]||'') && (inRange(hand,db.response.strong)||['button','cutoff','hijack'].includes(group));
-    if(iso) render('raise','ISOLATION-RAISE',hand,pos,stack,buck,`Die Hand eignet sich in dieser vereinfachten Logik zum Isolieren. Sizing: ${sizing(stack,act)}.`,'Je mehr Limper, desto größer raisen und mit schwächeren Händen vorsichtiger werden.');
-    else render('fold','MEIST FOLD',hand,pos,stack,buck,'Ohne genauere Informationen ist ein Overlimp mit dieser Hand häufig ein vermeidbarer Anfängerfehler.','Suited oder verbunden bedeutet nicht automatisch profitabel.');
-    return;
-  }
-  if(act==='raise'||act==='raiseCall'||act==='allIn'){
-    const value=inRange(hand,db.response.threeBetValue), call=inRange(hand,db.response.callVsRaise);
-    if(value) render('raise',act==='allIn'?'CALL / RE-RAISE':'3-BET FOR VALUE',hand,pos,stack,buck,'Premiumbereich der vereinfachten Antwort-Range. Gegen sehr enge Spieler und große effektive Stacks trotzdem die genaue Action beachten.','Vor einem All-in immer effektiven Stack und Position des Raisers prüfen.');
-    else if(call && act!=='allIn' && act!=='raiseCall') render('call','CALL / SITUATIONSABHÄNGIG',hand,pos,stack,buck,`Die Hand kann gegen ein normales Raise weiterspielen. Gegnertyp: ${vill}.`,'Gegen frühe oder sehr tighte Raises enger verteidigen.');
-    else render('fold','FOLD',hand,pos,stack,buck,'Die konservative Standardlinie gegen diese Stärke von Action ist Fold.','Nicht mit dominierten Assen oder Königen „mal schauen“ wollen.');
-    return;
-  }
-  if(act==='threeBet'){
-    if(inRange(hand,db.response.continueVsThreeBet)) render('raise','WEITERSPIELEN',hand,pos,stack,buck,'Die Hand gehört zum starken Continue-Bereich gegen eine 3-Bet. Je nach Stack und Gegner kommen Call oder 4-Bet infrage.','Keine automatische 4-Bet: Sizing, Position und effektiver Stack bleiben entscheidend.');
-    else render('fold','MEIST FOLD',hand,pos,stack,buck,'Die vereinfachte konservative Linie gegen eine 3-Bet ist Fold.','Ein ursprünglicher Raise verpflichtet dich nicht, weiteres Geld zu investieren.');
-  }
-}
-async function start(){
-  try{db=await fetch('ranges.json').then(r=>{if(!r.ok)throw Error();return r.json()})}catch(e){alert('ranges.json konnte nicht geladen werden. Prüfe, ob alle Dateien im gleichen Ordner liegen.');return}
-  fillCards();fillPlayers();
-  $('#players').addEventListener('change',refreshSeats); $('#dealer').addEventListener('change',updatePosition); $('#heroSeat').addEventListener('change',updatePosition); $('#analyse').addEventListener('click',analyse);
-}
-start();
+$('#makePlan').addEventListener('click',makePlan);
+
+// Simple client-side PIN gate for the trainer. This is a visibility lock, not secure authentication.
+const TRAINER_PIN='12781278';
+function unlockTrainer(){const input=$('#pinInput').value;const err=$('#pinError');if(input===TRAINER_PIN){err.textContent='';$('#pinInput').value='';showPage('trainer')}else{err.textContent='PIN ist nicht korrekt.'}}
+$('#unlockTrainer').addEventListener('click',unlockTrainer);
+$('#pinInput').addEventListener('keydown',e=>{if(e.key==='Enter')unlockTrainer()});

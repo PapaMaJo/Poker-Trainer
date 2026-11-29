@@ -1,29 +1,15 @@
-# NL Hold’em Trainer
+# Pokerabend V4
 
-Eine einfache, mobile Trainings-Webseite für private No-Limit-Texas-Hold’em-Turniere mit 2 bis 10 Spielern und wechselndem Dealer.
+## Startseite
 
-## Funktionen
+1. Stackgrößen-Rechner / Turniervorbereitung
+2. Texas Hold’em NL – Grundlagen & Tipps
+3. Pokertrainer mit einfacher PIN-Sperre
 
-- Zwei Hole Cards auswählen
-- Spielerzahl, Dealer-Sitz und eigenen Sitz angeben
-- Position automatisch berechnen
-- Stack in Big Blinds eingeben
-- Vereinfachte Preflop-Empfehlung aus festen JSON-Ranges
-- Handrangfolge als Spickzettel
-- Keine KI, kein Backend und keine kostenpflichtige Datenbank
+PIN für Bereich 3: `12781278`
 
-## Dateien
-
-- `index.html` – Benutzeroberfläche
-- `style.css` – mobile Gestaltung
-- `app.js` – Positions- und Trainingslogik
-- `ranges.json` – vereinfachte Range-Datenbank
-- `README.md` – Projektbeschreibung
+**Hinweis:** Die PIN-Sperre läuft nur im Browser und ist auf einer öffentlichen GitHub-Pages-Seite kein echter Sicherheitsschutz. Der Quellcode bleibt öffentlich einsehbar.
 
 ## GitHub Pages
 
-In GitHub unter **Settings → Pages** als Quelle **Deploy from a branch** wählen, danach **main** und **/(root)** auswählen.
-
-## Wichtiger Hinweis
-
-Nur als Trainingshilfe außerhalb laufender Hände verwenden. Die Ranges sind bewusst vereinfacht und ersetzen keine vollständigen, situationsabhängigen Turniercharts.
+Alle fünf Dateien im Hauptverzeichnis ersetzen. Die Pages-Einstellung bleibt `main` und `/(root)`.
