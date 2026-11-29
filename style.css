@@ -63,3 +63,6 @@ input,select{color:#fff;background:#343a3c;border-color:#68736f}select option{co
 
 /* V6.7.3 compact history */
 .historyTitle{margin-top:22px}.historyCompact{padding:12px}.podiumCompact{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}.podiumCompact span{background:#252b2d;border:1px solid #68736f;border-radius:999px;padding:7px 10px}.historyCompact .dateEventHead{align-items:center}
+
+/* V6.7.4 calendar reveal */
+.monthCalendar[hidden]{display:none!important}
