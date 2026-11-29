@@ -124,3 +124,8 @@ const PRACTICE=[
 let practiceCurrent=null;
 $('#randomSpot').addEventListener('click',()=>{practiceCurrent=PRACTICE[Math.floor(Math.random()*PRACTICE.length)];$('#quizDecision').hidden=false;$('#quizText').textContent=practiceCurrent.text;$('#quizFeedback').textContent='';$('#quizDecision').scrollIntoView({behavior:'smooth'})});
 document.querySelectorAll('[data-decision]').forEach(b=>b.addEventListener('click',()=>{if(!practiceCurrent)return;const ok=b.dataset.decision===practiceCurrent.best;$('#quizFeedback').innerHTML=`<b>${ok?'Richtig':'Nicht die bevorzugte Standardentscheidung'}:</b> ${practiceCurrent.best.toUpperCase()}. ${practiceCurrent.why} Einzelne Gegner, Turnierphase und genaue Ranges können die Entscheidung verändern.`}));
+
+// Quick share link on the home page.
+function cleanSiteUrl(){const u=new URL(location.href);u.search='';u.hash='';return u.toString()}
+$('#siteShareUrl').value=cleanSiteUrl();
+$('#copySiteUrl').addEventListener('click',async()=>{const v=cleanSiteUrl();$('#siteShareUrl').value=v;try{await navigator.clipboard.writeText(v);$('#shareStatus').textContent='Link wurde kopiert.'}catch(e){$('#siteShareUrl').focus();$('#siteShareUrl').select();$('#shareStatus').textContent='Link ist markiert. Bitte Kopieren wählen.'}});

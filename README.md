@@ -51,3 +51,7 @@ PIN-Bereich: PIN anzeigen, grüne Entsperrt-Bestätigung und erneute Sperre beim
 ## Erweiterter Pokertrainer
 
 Ergänzt wurden Pot-Odds- und Call-Rechner, Stacktiefen-Erklärung, genauere Gegneraktionen, Bet-Sizing-Orientierung, ausführliche Begriffserklärungen und ein zufälliger Entscheidungs-Trainingsmodus mit Fold/Call/Raise und Feedback.
+
+## Oberfläche und Teilen
+
+Auf der Startseite gibt es unten einen schnell kopierbaren Link zur normalen Startseite. Zusätzlich wird ein Poker-Hintergrundbild lokal mitgeliefert, damit alle Seiten weniger steril wirken.
