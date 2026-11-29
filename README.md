@@ -45,3 +45,9 @@ Punkt 1 plant wie Punkt 2 die maximale Blindstufe 500.000 / 1.000.000 mindestens
 Die in Punkt 1 eingegebene Spielerzahl (2–15) wird automatisch in Punkt 2 übernommen. Sie wird im Timerzustand mitgespeichert und bei der Blindplanung berücksichtigt. Existiert bereits ein gespeicherter/laufender Timer, gilt dessen Spielerzahl als maßgeblicher Wert und wird zurück nach Punkt 1 synchronisiert.
 
 Wenn Rebuy in Punkt 1 auf Nein steht, ist die Vorauswahl für erwartete Rebuys 0 und wird beim Umschalten auf Nein wieder auf 0 gesetzt.
+
+PIN-Bereich: PIN anzeigen, grüne Entsperrt-Bestätigung und erneute Sperre beim Zurückkehren zur Startseite.
+
+## Erweiterter Pokertrainer
+
+Ergänzt wurden Pot-Odds- und Call-Rechner, Stacktiefen-Erklärung, genauere Gegneraktionen, Bet-Sizing-Orientierung, ausführliche Begriffserklärungen und ein zufälliger Entscheidungs-Trainingsmodus mit Fold/Call/Raise und Feedback.
