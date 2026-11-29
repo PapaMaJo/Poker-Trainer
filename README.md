@@ -31,3 +31,7 @@ Die voreingestellte geplante Endzeit im Blind-Timer ist 23:00 Uhr. Falls 23:00 U
 Die Rubrik Kuriose Pokernamen & Tisch-Slang befindet sich jetzt ausschließlich in Bereich 3: Texas Hold’em NL – Hilfen & Tipps.
 
 Der Timer plant den höchsten Blind 500.000 / 1.000.000 so, dass er spätestens 30 Minuten vor der geplanten Endzeit beginnt und bis zum Ende aktiv bleibt.
+
+## Synchronisierung Punkt 1 / Punkt 2
+
+Punkt 1 verwendet jetzt eine geplante Endzeit statt einer Spieldauer. Die Endzeit wird mit dem Blind-Timer in Punkt 2 synchronisiert. Wenn bereits ein Timerzustand vorhanden ist, gilt dessen Endzeit als maßgebliche Quelle. Der Turnierplan berechnet seine Dauer aus der aktuellen Uhrzeit bis zu dieser Endzeit. Kuriose Pokernamen & Tisch-Slang steht ganz unten in Punkt 3.
