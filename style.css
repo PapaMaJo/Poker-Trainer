@@ -66,3 +66,6 @@ input,select{color:#fff;background:#343a3c;border-color:#68736f}select option{co
 
 /* V6.7.4 calendar reveal */
 .monthCalendar[hidden]{display:none!important}
+
+/* V6.7.6 robust calendar visibility */
+.monthCalendar.calendarClosed{display:none!important}.monthCalendar:not(.calendarClosed){display:grid!important}
