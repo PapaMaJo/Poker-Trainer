@@ -69,3 +69,6 @@ input,select{color:#fff;background:#343a3c;border-color:#68736f}select option{co
 
 /* V6.7.6 robust calendar visibility */
 .monthCalendar.calendarClosed{display:none!important}.monthCalendar:not(.calendarClosed){display:grid!important}
+
+/* V6.7.7 calendar always visible */
+.monthCalendar,.monthCalendar.calendarClosed,.monthCalendar[hidden]{display:grid!important}.lockedCalendar{opacity:1}.lockedCalendar .fridayOpen:disabled{opacity:.55;cursor:not-allowed}
