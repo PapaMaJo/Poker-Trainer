@@ -11,3 +11,15 @@ Der gemeinsame Blind-Timer unterstützt jetzt:
 - späteren Einstieg über den geteilten Timer-Link
 
 Der lokale Wiederherstellungsstand liegt im Browser des jeweiligen Geräts. Ein geteilter Link bleibt zeitbasiert synchron. Da GitHub Pages kein gemeinsames Backend hat, beendet der Organisator einen bereits verteilten Link nicht zentral auf allen fremden Geräten; nach Wiederaufnahme sollte der neue Link erneut geteilt werden.
+
+## Handwertungen
+
+Bereich 3 enthält jetzt bebilderte Kartenbeispiele für alle zehn Handkategorien von Royal Flush bis High Card. Die Karten werden direkt mit HTML/CSS dargestellt, daher sind keine zusätzlichen Bilddateien nötig.
+
+## Timer Blindplan
+
+Nach dem Start wird der komplette Zeitplan bis zur geplanten Endzeit angezeigt. Jede Zeile zeigt Level, Uhrzeit und Small Blind/Big Blind. Das aktuelle Level wird hervorgehoben. Im Timer steigt der Big Blind nie über 1.000.000.
+
+## V6.4 Oberfläche
+
+Überschrift: LE Pokerstars V6.4, mit kleinem Hinweis „copyright by MaJo“. Während ein Timer läuft, bleibt auf allen Bereichen ein kleiner Timer am Rand sichtbar. Antippen öffnet die vollständige Timeransicht; von dort führt „Startseite“ wieder zurück.
