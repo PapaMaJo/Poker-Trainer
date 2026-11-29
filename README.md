@@ -20,9 +20,9 @@ Bereich 3 enthält jetzt bebilderte Kartenbeispiele für alle zehn Handkategorie
 
 Nach dem Start wird der komplette Zeitplan bis zur geplanten Endzeit angezeigt. Jede Zeile zeigt Level, Uhrzeit und Small Blind/Big Blind. Das aktuelle Level wird hervorgehoben. Im Timer steigt der Big Blind nie über 1.000.000.
 
-## V6.4 Oberfläche
+## V6.0.4 Oberfläche
 
-Überschrift: LE Pokerstars V6.4, mit kleinem Hinweis „copyright by MaJo“. Während ein Timer läuft, bleibt auf allen Bereichen ein kleiner Timer am Rand sichtbar. Antippen öffnet die vollständige Timeransicht; von dort führt „Startseite“ wieder zurück.
+Überschrift: LE Pokerstars V6.0.4, mit kleinem Hinweis „copyright by MaJo“. Während ein Timer läuft, bleibt auf allen Bereichen ein kleiner Timer am Rand sichtbar. Antippen öffnet die vollständige Timeransicht; von dort führt „Startseite“ wieder zurück.
 
 Poker-Spitznamen wurden unter den Fachbegriffen ergänzt.
 
@@ -35,3 +35,7 @@ Der Timer plant den höchsten Blind 500.000 / 1.000.000 so, dass er spätestens 
 ## Synchronisierung Punkt 1 / Punkt 2
 
 Punkt 1 verwendet jetzt eine geplante Endzeit statt einer Spieldauer. Die Endzeit wird mit dem Blind-Timer in Punkt 2 synchronisiert. Wenn bereits ein Timerzustand vorhanden ist, gilt dessen Endzeit als maßgebliche Quelle. Der Turnierplan berechnet seine Dauer aus der aktuellen Uhrzeit bis zu dieser Endzeit. Kuriose Pokernamen & Tisch-Slang steht ganz unten in Punkt 3.
+
+Auch Punkt 1 (Turnierplaner) ist auf maximal Small Blind 500.000 / Big Blind 1.000.000 begrenzt. Höhere Blindstufen werden dort nicht mehr geplant.
+
+Punkt 1 plant wie Punkt 2 die maximale Blindstufe 500.000 / 1.000.000 mindestens 30 Minuten vor der geplanten Endzeit ein.
