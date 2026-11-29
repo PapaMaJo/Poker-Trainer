@@ -20,9 +20,9 @@ Bereich 3 enthält jetzt bebilderte Kartenbeispiele für alle zehn Handkategorie
 
 Nach dem Start wird der komplette Zeitplan bis zur geplanten Endzeit angezeigt. Jede Zeile zeigt Level, Uhrzeit und Small Blind/Big Blind. Das aktuelle Level wird hervorgehoben. Im Timer steigt der Big Blind nie über 1.000.000.
 
-## V6.8.0 Oberfläche
+## V6.9.0 Oberfläche
 
-Überschrift: LE Pokerstars V6.8.0, mit kleinem Hinweis „copyright by MaJo“. Während ein Timer läuft, bleibt auf allen Bereichen ein kleiner Timer am Rand sichtbar. Antippen öffnet die vollständige Timeransicht; von dort führt „Startseite“ wieder zurück.
+Überschrift: LE Pokerstars V6.9.0, mit kleinem Hinweis „copyright by MaJo“. Während ein Timer läuft, bleibt auf allen Bereichen ein kleiner Timer am Rand sichtbar. Antippen öffnet die vollständige Timeransicht; von dort führt „Startseite“ wieder zurück.
 
 Poker-Spitznamen wurden unter den Fachbegriffen ergänzt.
 
@@ -60,75 +60,79 @@ Die großflächige Casino-Hintergrundversion wurde verworfen. Das Farbschema ist
 
 Die Schriftfarbe der Oberfläche ist jetzt durchgängig weiß. Grün wird als matter Flächen-, Rahmen- und Akzentton verwendet. Die unteren linken Chips sind keine CSS-Kreise mehr, sondern eine realistische Stapelgrafik mit LE-Pokerstars-Aufdruck und den Beispielwerten 1.000, 25.000, 100.000 und 1.000.000.
 
-## V6.8.0 Erweiterungen
+## V6.9.0 Erweiterungen
 
 Neu sind Live-Spielerstatus mit Durchschnittsstack, automatische Turnierphasen, dreifaches helles Blinken beim Blindwechsel, Push/Fold-Lernmodus, ICM-Lernmodus, gespeicherte Hände und Trainingsstatistik nach Kategorien.
 
-## V6.8.0 Qualitätsausbau
+## V6.9.0 Qualitätsausbau
 
 Neu sind Range-Matrix, Schwierigkeitsgrade, SPR-Rechner, Gegnerprofile, Blind-Steal-/Defense-Trainer, Schritt-für-Schritt-Hand-Replayer und ein kopierbarer Session-/Turnierbericht. Der Kopfbereich zeigt den Produktnamen und die Version getrennt; Copyright steht nur noch unten.
 
-## V6.8.0
+## V6.9.0
 Spielerzahl und Endzeit sind zwischen Punkt 1 und 2 bidirektional synchronisiert. Der Live-Status übernimmt die Start-Spielerzahl. Gesamtchips werden aus dem in Punkt 1 berechneten Startstack multipliziert mit Starts inklusive erwarteter Rebuys abgeleitet.
 
-## V6.8.0
+## V6.9.0
 Der Timer ist in der Oberfläche für jeden Nutzer bearbeitbar; es gibt keine Organisator-/Administrator-Sperre für Spielerzahl, Endzeit, Startlevel oder Timeraktionen.
 
-## V6.8.0
+## V6.9.0
 Im Stackrechner wird der Gesamtwert des Startstacks pro Spieler zusätzlich deutlich als „Jeder Spieler erhält insgesamt“ ausgegeben.
 
-## V6.8.0 Terminfindung
+## V6.9.0 Terminfindung
 
 Punkt 5 bietet eine Freitags-Terminplanung mit Uhrzeit, optionalem Platzlimit, Namensbuchung, Teilnehmerzähler und Löschfunktionen. Buchungen werden in der ZIP-Version lokal im Browser gespeichert; echte geräteübergreifende Synchronisierung benötigt einen gemeinsamen Onlinedatenspeicher.
 
-## V6.8.0 Terminfindung Plus
+## V6.9.0 Terminfindung Plus
 
 Vor der eigentlichen Terminplanung können Privatpersonen für kommende Freitage mit Namen „Ich kann“-Stimmen abgeben. Die Freitage mit den meisten Stimmen werden hervorgehoben. Fest geplante Pokerabende haben einen Lebenszyklus von „In Planung“ über „Tisch bestellt“ und „Termin bestätigt“ bis „Abgeschlossen“, inklusive Reservierungsnotiz, Teilnehmerliste und Sieger/2./3. Platz.
 
-## V6.8.0 Startseiten-Terminstatus
+## V6.9.0 Startseiten-Terminstatus
 
 Auf der Startseite erscheint der nächste künftige Termin, wenn er „In Planung“, „Tisch bestellt“ oder „Termin bestätigt“ ist. Bei „Tisch bestellt“ wird zusätzlich die editierbare Zahl der reservierten Tischplätze angezeigt. Die maximale Teilnehmerzahl ist fest auf 13 begrenzt.
 
-## V6.8.0 gemeinsamer Onlinespeicher
+## V6.9.0 gemeinsamer Onlinespeicher
 
 Terminabstimmung, Buchungen, Status, Tischplätze und Platzierungen werden über eine gemeinsame Supabase-Tabelle gespeichert und alle fünf Sekunden sowie beim Zurückkehren zur Seite aktualisiert. Vor der Veröffentlichung müssen in online-config.js Projekt-URL, Publishable/Anon-Key und eine private Room-ID eingetragen sowie online-store.sql einmal im Supabase SQL Editor ausgeführt werden. Ohne diese Einrichtung zeigt Punkt 5 einen klaren Konfigurationshinweis und speichert nicht mehr nur lokal.
 
-## V6.8.0 Kalenderansicht
+## V6.9.0 Kalenderansicht
 
 Die Terminabstimmung zeigt nun einen echten Kalender über die nächsten acht Wochen. Nach Eingabe des Namens lassen sich ausschließlich die enthaltenen Freitage markieren; jede Stimme erhöht den sichtbaren Zähler. Die Standardzeit ist 17:00 Uhr. Die Bezeichnung wird automatisch als Monat/Jahr gebildet, beispielsweise 1/27 für einen Termin im Januar 2027.
 
-## V6.8.0 Teilnehmerzahl
+## V6.9.0 Teilnehmerzahl
 
 In der Terminfindung steht die Teilnehmerzahl standardmäßig auf 8 und kann bis maximal 15 eingestellt werden. Ein zusätzlicher Hinweis auf die Maximalgrenze wird in der Oberfläche nicht angezeigt.
 
-## V6.8.0 Kalender-Freischaltung
+## V6.9.0 Kalender-Freischaltung
 
 Nach der Namenseingabe wird der Kalender erst über „Kalender freischalten“ aktiviert. Enter im Namensfeld funktioniert ebenfalls. Wird der Name nachträglich geändert, wird der Kalender wieder gesperrt, bis erneut freigeschaltet wird.
 
-## V6.8.0 kompakte Historie
+## V6.9.0 kompakte Historie
 
 Die Historie zeigt nur noch die drei zuletzt abgeschlossenen Pokerabende. Pro Eintrag werden Datum/Bezeichnung und ausschließlich Sieger, 2. Platz sowie 3. Platz angezeigt; wenn kein 3. Platz eingetragen wurde, erscheinen nur die ersten zwei Plätze. Laufende und geplante Termine behalten ihre Bearbeitungsfelder.
 
-## V6.8.0 Kalender nach Freischaltung
+## V6.9.0 Kalender nach Freischaltung
 
 Der Acht-Wochen-Kalender ist zunächst vollständig ausgeblendet. Erst nach Name + „Kalender freischalten“ wird er eingeblendet und automatisch in den sichtbaren Bereich gescrollt. Die dort markierten Freitage und Stimmen bleiben über den bereits eingerichteten Onlinespeicher für alle Geräte gemeinsam sichtbar.
 
-## V6.8.0 Zum Kalender
+## V6.9.0 Zum Kalender
 
 Der Button heißt jetzt „Zum Kalender“. Nach dem Klick wird der Kalender direkt unter dem Namensbereich eingeblendet, ohne automatischen Sprung auf der Seite.
 
-## V6.8.0 Kalender-Sichtbarkeit
+## V6.9.0 Kalender-Sichtbarkeit
 
 Die Kalenderanzeige wird nun redundant über hidden-Attribut und eine eigene Sichtbarkeitsklasse gesteuert. Dadurch erscheint der Kalender nach „Zum Kalender“ zuverlässig direkt unter dem Namensbereich. Ein sichtbarer Hinweis erscheint, falls die Kalendertage wider Erwarten nicht gerendert werden.
 
-## V6.8.0 Kalender immer sichtbar
+## V6.9.0 Kalender immer sichtbar
 
 Der Acht-Wochen-Kalender ist unter Punkt 5 jetzt bereits beim Öffnen sichtbar. Ohne freigeschalteten Namen sind die Freitage nur lesbar und noch nicht anklickbar. Nach Name + „Zum Kalender“ werden die Freitage für die Abstimmung aktiviert; die gemeinsamen Online-Stimmen bleiben sichtbar.
 
-## V6.8.0 nächste 8 Freitage
+## V6.9.0 nächste 8 Freitage
 
 Der Monatskalender wurde entfernt. Punkt 5 zeigt stattdessen direkt die nächsten acht Freitage als übersichtliche Liste. Nach Namenseingabe und Freischaltung kann eine Person beliebig viele Freitage mit dem eigenen Namen markieren. Pro Freitag werden die Namen aller Stimmen und der Gesamtzähler gemeinsam aus dem Onlinespeicher angezeigt.
 
-## V6.8.0 Termin auswählen und Startseiten-Laufschrift
+## V6.9.0 Termin auswählen und Startseiten-Laufschrift
 
 Beim Festlegen wird einer der nächsten acht Freitage aus einer Auswahlliste gewählt. Der Startstatus ist direkt „In Planung“ oder „Tisch bestellt“. Bei Tischbestellung kann die reservierte Personenzahl angegeben werden. Der gespeicherte Termin erscheint auf der Startseite in einem animierten Laufband; bei reduzierter Bewegung wird der Text statisch dargestellt.
+
+## V6.9.0 Punkt 5 neu strukturiert
+
+Punkt 5 ist jetzt in drei Schritte gegliedert: ① Termin abstimmen, ② Nächster Pokerabend, ③ Letzte Ergebnisse. Abstimmungsstimmen „Ich könnte“ bleiben getrennt von festen Zusagen „Ich bin dabei“. Jeder der acht Freitage kann direkt als Termin geplant werden. Statusstufen sind farblich/symbolisch unterschieden. Der Startseiten-Ticker zeigt Bezeichnung, Datum/Uhrzeit, Status, Tischplätze und feste Zusagen. Abgeschlossene Termine erscheinen automatisch nur noch kompakt in den letzten Ergebnissen.

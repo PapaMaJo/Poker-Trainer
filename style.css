@@ -78,3 +78,6 @@ input,select{color:#fff;background:#343a3c;border-color:#68736f}select option{co
 
 /* V6.8.0 animated next-event banner */
 .nextEventHome{overflow:hidden}.tickerViewport{min-width:0;flex:1;overflow:hidden;white-space:nowrap}.tickerText{display:inline-block;min-width:100%;padding-left:100%;animation:eventTicker 13s linear infinite}.nextEventHome:hover .tickerText{animation-play-state:paused}@keyframes eventTicker{from{transform:translateX(0)}to{transform:translateX(-100%)}}@media(prefers-reduced-motion:reduce){.tickerText{min-width:0;padding-left:0;animation:none;white-space:normal}}@media(max-width:560px){.tickerViewport{width:100%}}
+
+/* V6.9.0 point-5 workflow */
+.fridayActions{display:flex;gap:7px;justify-content:flex-end}.fridayActions button{width:auto;margin:0}.historyTitle{display:none}@media(max-width:680px){.fridayActions{display:grid;grid-template-columns:1fr 1fr}.fridayActions button{width:100%}}
