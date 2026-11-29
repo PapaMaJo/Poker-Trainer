@@ -1,15 +1,13 @@
-# Pokerabend V4
+# Pokerabend V6
 
-## Startseite
+Der gemeinsame Blind-Timer unterstützt jetzt:
 
-1. Stackgrößen-Rechner / Turniervorbereitung für 2–15 Spieler
-2. Texas Hold’em NL – Grundlagen & Tipps
-3. Pokertrainer mit einfacher PIN-Sperre
+- geplante Endzeit
+- automatisches Berechnen der Leveldauer
+- Start per Schaltfläche
+- Beenden nur nach Bestätigung
+- Wiederaufnahme des zuletzt gespeicherten Standes
+- Wiederherstellung nach versehentlichem Schließen auf demselben Gerät
+- späteren Einstieg über den geteilten Timer-Link
 
-PIN für Bereich 3: `12781278`
-
-**Hinweis:** Die PIN-Sperre läuft nur im Browser und ist auf einer öffentlichen GitHub-Pages-Seite kein echter Sicherheitsschutz. Der Quellcode bleibt öffentlich einsehbar.
-
-## GitHub Pages
-
-Alle fünf Dateien im Hauptverzeichnis ersetzen. Die Pages-Einstellung bleibt `main` und `/(root)`.
+Der lokale Wiederherstellungsstand liegt im Browser des jeweiligen Geräts. Ein geteilter Link bleibt zeitbasiert synchron. Da GitHub Pages kein gemeinsames Backend hat, beendet der Organisator einen bereits verteilten Link nicht zentral auf allen fremden Geräten; nach Wiederaufnahme sollte der neue Link erneut geteilt werden.
