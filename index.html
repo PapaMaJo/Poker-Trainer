@@ -1,1 +1,89 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#073b2a">
+  <title>NL Hold'em Trainer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header>
+    <div><span class="suit">♠</span><strong> NL Hold'em Trainer</strong></div>
+    <p>Privates Training für 2–10 Spieler</p>
+  </header>
 
+  <section class="card">
+    <h2>1. Tisch & Position</h2>
+    <div class="grid two">
+      <label>Spieler am Tisch
+        <select id="players"></select>
+      </label>
+      <label>Stack in BB
+        <input id="stack" type="number" min="1" max="500" value="35" inputmode="numeric">
+      </label>
+      <label>Dealer sitzt auf Platz
+        <select id="dealer"></select>
+      </label>
+      <label>Ich sitze auf Platz
+        <select id="heroSeat"></select>
+      </label>
+    </div>
+    <div class="position" id="position">Position: –</div>
+  </section>
+
+  <section class="card">
+    <h2>2. Meine Karten</h2>
+    <div class="holecards">
+      <label>Karte 1<select id="card1"></select></label>
+      <label>Karte 2<select id="card2"></select></label>
+    </div>
+    <p id="cardError" class="error" role="alert"></p>
+  </section>
+
+  <section class="card">
+    <h2>3. Situation vor mir</h2>
+    <label>Action
+      <select id="action">
+        <option value="firstIn">Alle vor mir folden</option>
+        <option value="limpers">Ein oder mehrere Limper</option>
+        <option value="raise">Ein Raise vor mir</option>
+        <option value="raiseCall">Raise und mindestens ein Call</option>
+        <option value="threeBet">Ich habe geraist und bekomme eine 3-Bet</option>
+        <option value="allIn">Ein Gegner ist All-in</option>
+      </select>
+    </label>
+    <label>Gegnertyp
+      <select id="villain">
+        <option value="normal">Normal / unbekannt</option>
+        <option value="tight">Tight</option>
+        <option value="loose">Loose</option>
+      </select>
+    </label>
+    <button id="analyse" type="button">Analysieren</button>
+  </section>
+
+  <section id="result" class="card result" aria-live="polite" hidden></section>
+
+  <details class="card">
+    <summary>Wertigkeit der Pokerhände</summary>
+    <ol class="ranking">
+      <li><b>Royal Flush</b><span>A–K–Q–J–10, gleiche Farbe</span></li>
+      <li><b>Straight Flush</b><span>Fünf in Folge, gleiche Farbe</span></li>
+      <li><b>Vierling</b><span>Vier gleiche Kartenwerte</span></li>
+      <li><b>Full House</b><span>Drilling plus Paar</span></li>
+      <li><b>Flush</b><span>Fünf Karten gleicher Farbe</span></li>
+      <li><b>Straße</b><span>Fünf Karten in Folge</span></li>
+      <li><b>Drilling</b><span>Drei gleiche Kartenwerte</span></li>
+      <li><b>Zwei Paare</b><span>Zwei verschiedene Paare</span></li>
+      <li><b>Ein Paar</b><span>Zwei gleiche Kartenwerte</span></li>
+      <li><b>High Card</b><span>Höchste einzelne Karte</span></li>
+    </ol>
+  </details>
+
+  <footer>Nur als Trainingshilfe außerhalb einer laufenden Hand. Die Empfehlungen sind bewusst vereinfacht und keine Garantie.</footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,1 +1,75 @@
-
+{
+  "meta": {
+    "version": "1.0",
+    "note": "Vereinfachte konservative Trainingsranges. RFI gilt nur, wenn alle vor dir gefoldet haben."
+  },
+  "buckets": [
+    {
+      "min": 50,
+      "name": "50+ BB",
+      "opens": {
+        "early": "77+,ATs+,KTs+,QTs+,JTs,T9s,AJo+,KQo",
+        "middle": "55+,A8s+,A5s,KTs+,QTs+,J9s+,T9s,98s,ATo+,KJo+",
+        "hijack": "22+,A2s+,K9s+,QTs+,J9s+,T9s,98s,87s,76s,ATo+,KJo+,QJo",
+        "cutoff": "22+,A2s+,K8s+,Q9s+,J9s+,T8s+,97s+,86s+,75s+,65s,54s,A9o+,KTo+,QTo+,JTo",
+        "button": "22+,A2s+,K2s+,Q6s+,J7s+,T7s+,96s+,85s+,74s+,64s+,53s+,43s,A2o+,K9o+,Q9o+,J9o+,T9o,98o",
+        "smallBlind": "22+,A2s+,K7s+,Q8s+,J8s+,T8s+,97s+,86s+,75s+,65s,A8o+,KTo+,QTo+,JTo"
+      }
+    },
+    {
+      "min": 30,
+      "name": "30–49 BB",
+      "opens": {
+        "early": "77+,ATs+,KQs,AJo+,KQo",
+        "middle": "55+,A8s+,KTs+,QTs+,JTs,T9s,ATo+,KJo+",
+        "hijack": "22+,A2s+,K9s+,QTs+,J9s+,T9s,98s,87s,ATo+,KJo+,QJo",
+        "cutoff": "22+,A2s+,K8s+,Q9s+,J9s+,T8s+,97s+,86s+,65s,54s,A9o+,KTo+,QTo+,JTo",
+        "button": "22+,A2s+,K4s+,Q7s+,J7s+,T7s+,96s+,85s+,75s+,64s+,54s,A2o+,K9o+,Q9o+,J9o+,T9o",
+        "smallBlind": "22+,A2s+,K8s+,Q9s+,J9s+,T8s+,97s+,86s+,65s,A8o+,KTo+,QTo+,JTo"
+      }
+    },
+    {
+      "min": 20,
+      "name": "20–29 BB",
+      "opens": {
+        "early": "66+,ATs+,KQs,AJo+,KQo",
+        "middle": "44+,A8s+,KTs+,QTs+,JTs,T9s,ATo+,KJo+",
+        "hijack": "22+,A2s+,K9s+,QTs+,J9s+,T9s,98s,87s,ATo+,KJo+,QJo",
+        "cutoff": "22+,A2s+,K8s+,Q9s+,J9s+,T8s+,97s+,86s+,65s,A8o+,KTo+,QTo+,JTo",
+        "button": "22+,A2s+,K5s+,Q8s+,J8s+,T8s+,97s+,86s+,75s+,65s,A2o+,K9o+,Q9o+,J9o+,T9o",
+        "smallBlind": "22+,A2s+,K8s+,Q9s+,J9s+,T8s+,97s+,86s+,A8o+,KTo+,QTo+,JTo"
+      }
+    },
+    {
+      "min": 10,
+      "name": "10–19 BB",
+      "opens": {
+        "early": "55+,A9s+,KQs,ATo+,KQo",
+        "middle": "44+,A7s+,KTs+,QTs+,JTs,A9o+,KJo+",
+        "hijack": "22+,A2s+,K9s+,QTs+,JTs,T9s,A8o+,KTo+,QJo",
+        "cutoff": "22+,A2s+,K8s+,Q9s+,J9s+,T9s,A7o+,KTo+,QTo+,JTo",
+        "button": "22+,A2s+,K5s+,Q8s+,J8s+,T8s+,97s+,A2o+,K9o+,Q9o+,J9o+",
+        "smallBlind": "22+,A2s+,K5s+,Q8s+,J8s+,T8s+,97s+,A2o+,K9o+,Q9o+,J9o+"
+      }
+    },
+    {
+      "min": 0,
+      "name": "unter 10 BB",
+      "opens": {
+        "early": "55+,A9s+,ATo+,KQs",
+        "middle": "44+,A7s+,A9o+,KTs+,QJs",
+        "hijack": "22+,A2s+,A8o+,KTs+,QJs",
+        "cutoff": "22+,A2s+,A7o+,K9s+,KTo+,QTs+,JTs",
+        "button": "22+,A2s+,A2o+,K7s+,K9o+,Q9s+,QTo+,JTs",
+        "smallBlind": "22+,A2s+,A2o+,K7s+,K9o+,Q9s+,QTo+,JTs"
+      }
+    }
+  ],
+  "response": {
+    "premium": "QQ+,AKs,AKo",
+    "strong": "TT+,AQs+,AQo+,AJs,KQs",
+    "callVsRaise": "77+,AJs+,AQo+,KQs",
+    "threeBetValue": "QQ+,AKs,AKo",
+    "continueVsThreeBet": "QQ+,AKs,AKo"
+  }
+}
