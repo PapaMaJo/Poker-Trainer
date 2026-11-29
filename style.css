@@ -72,3 +72,9 @@ input,select{color:#fff;background:#343a3c;border-color:#68736f}select option{co
 
 /* V6.7.7 calendar always visible */
 .monthCalendar,.monthCalendar.calendarClosed,.monthCalendar[hidden]{display:grid!important}.lockedCalendar{opacity:1}.lockedCalendar .fridayOpen:disabled{opacity:.55;cursor:not-allowed}
+
+/* V6.7.8 simple next-eight-Fridays voting */
+.fridayList{display:grid!important;grid-template-columns:1fr;gap:9px;margin-top:14px}.fridayChoice{display:grid;grid-template-columns:minmax(170px,1.1fr) minmax(150px,1fr) auto;gap:10px;align-items:center;background:#303638;border:1px solid #68736f;border-radius:12px;padding:10px}.fridayChoice.myVote{border-color:#76e0ad;background:#2f5f4c}.fridayChoice.bestFriday{box-shadow:0 0 0 2px #55d69255}.fridayChoiceDate{display:flex;flex-direction:column;gap:3px}.fridayChoiceDate span{font-size:.78rem;color:#b9d8ca}.fridayNames{display:flex;flex-wrap:wrap;gap:5px}.fridayNames span{background:#252b2d;border-radius:999px;padding:4px 7px;font-size:.75rem}.fridayChoice button{width:auto;margin:0}.fridayChoice button:disabled{opacity:.5;cursor:not-allowed}@media(max-width:680px){.fridayChoice{grid-template-columns:1fr}.fridayChoice button{width:100%}}
+
+/* V6.8.0 animated next-event banner */
+.nextEventHome{overflow:hidden}.tickerViewport{min-width:0;flex:1;overflow:hidden;white-space:nowrap}.tickerText{display:inline-block;min-width:100%;padding-left:100%;animation:eventTicker 13s linear infinite}.nextEventHome:hover .tickerText{animation-play-state:paused}@keyframes eventTicker{from{transform:translateX(0)}to{transform:translateX(-100%)}}@media(prefers-reduced-motion:reduce){.tickerText{min-width:0;padding-left:0;animation:none;white-space:normal}}@media(max-width:560px){.tickerViewport{width:100%}}
