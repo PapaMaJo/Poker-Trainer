@@ -2,7 +2,7 @@
 
 ## Startseite
 
-1. Stackgrößen-Rechner / Turniervorbereitung
+1. Stackgrößen-Rechner / Turniervorbereitung für 2–15 Spieler
 2. Texas Hold’em NL – Grundlagen & Tipps
 3. Pokertrainer mit einfacher PIN-Sperre
 
