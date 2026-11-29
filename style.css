@@ -81,3 +81,6 @@ input,select{color:#fff;background:#343a3c;border-color:#68736f}select option{co
 
 /* V6.9.0 point-5 workflow */
 .fridayActions{display:flex;gap:7px;justify-content:flex-end}.fridayActions button{width:auto;margin:0}.historyTitle{display:none}@media(max-width:680px){.fridayActions{display:grid;grid-template-columns:1fr 1fr}.fridayActions button{width:100%}}
+
+/* V6.9.1 direct, reliable voting */
+.availabilityNameBox{display:block;max-width:520px}.fridayList.lockedCalendar{opacity:1}.fridayActions [data-vote]{background:#2f7657}.fridayChoice.myVote .fridayActions [data-vote]{background:#734040}
