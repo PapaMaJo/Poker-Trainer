@@ -59,7 +59,7 @@ const TIMER_BLINDS=BLINDS.filter(b=>b[1]<=1000000);
 let timerInterval=null,timerAudio=null,lastAlarmLevel=-1;
 function populateTimerLevels(){const e=$('#timerStartLevel');if(!e)return;e.innerHTML='';TIMER_BLINDS.forEach((b,i)=>e.add(new Option(`Level ${i+1}: ${formatNum(b[0])} / ${formatNum(b[1])}`,i)))}
 function localDateTimeValue(ms){const d=new Date(ms),pad=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`}
-function setDefaultEnd(){if(!$('#timerEnd').value)$('#timerEnd').value=localDateTimeValue(Date.now()+4*60*60*1000)}
+function setDefaultEnd(){if($('#timerEnd').value)return;const now=new Date(),end=new Date(now);end.setHours(23,0,0,0);if(end<=now)end.setDate(end.getDate()+1);$('#timerEnd').value=localDateTimeValue(end.getTime())}
 function saveTimer(state){try{localStorage.setItem(TIMER_STORAGE,JSON.stringify(state))}catch(e){}}
 function loadTimer(){try{return JSON.parse(localStorage.getItem(TIMER_STORAGE)||'null')}catch(e){return null}}
 function timerUrl(state){const u=new URL(location.href);u.searchParams.set('timerStart',String(state.start));u.searchParams.set('timerEnd',String(state.end));u.searchParams.set('startLevel',String(state.base));u.hash='timer';return u.toString()}

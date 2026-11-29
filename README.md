@@ -23,3 +23,7 @@ Nach dem Start wird der komplette Zeitplan bis zur geplanten Endzeit angezeigt. 
 ## V6.4 Oberfläche
 
 Überschrift: LE Pokerstars V6.4, mit kleinem Hinweis „copyright by MaJo“. Während ein Timer läuft, bleibt auf allen Bereichen ein kleiner Timer am Rand sichtbar. Antippen öffnet die vollständige Timeransicht; von dort führt „Startseite“ wieder zurück.
+
+Poker-Spitznamen wurden unter den Fachbegriffen ergänzt.
+
+Die voreingestellte geplante Endzeit im Blind-Timer ist 23:00 Uhr. Falls 23:00 Uhr bereits vorbei ist, wird 23:00 Uhr des folgenden Tages verwendet.
