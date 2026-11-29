@@ -20,9 +20,9 @@ Bereich 3 enthält jetzt bebilderte Kartenbeispiele für alle zehn Handkategorie
 
 Nach dem Start wird der komplette Zeitplan bis zur geplanten Endzeit angezeigt. Jede Zeile zeigt Level, Uhrzeit und Small Blind/Big Blind. Das aktuelle Level wird hervorgehoben. Im Timer steigt der Big Blind nie über 1.000.000.
 
-## V6.3.2 Oberfläche
+## V6.3.3 Oberfläche
 
-Überschrift: LE Pokerstars V6.3.2, mit kleinem Hinweis „copyright by MaJo“. Während ein Timer läuft, bleibt auf allen Bereichen ein kleiner Timer am Rand sichtbar. Antippen öffnet die vollständige Timeransicht; von dort führt „Startseite“ wieder zurück.
+Überschrift: LE Pokerstars V6.3.3, mit kleinem Hinweis „copyright by MaJo“. Während ein Timer läuft, bleibt auf allen Bereichen ein kleiner Timer am Rand sichtbar. Antippen öffnet die vollständige Timeransicht; von dort führt „Startseite“ wieder zurück.
 
 Poker-Spitznamen wurden unter den Fachbegriffen ergänzt.
 
@@ -60,16 +60,19 @@ Die großflächige Casino-Hintergrundversion wurde verworfen. Das Farbschema ist
 
 Die Schriftfarbe der Oberfläche ist jetzt durchgängig weiß. Grün wird als matter Flächen-, Rahmen- und Akzentton verwendet. Die unteren linken Chips sind keine CSS-Kreise mehr, sondern eine realistische Stapelgrafik mit LE-Pokerstars-Aufdruck und den Beispielwerten 1.000, 25.000, 100.000 und 1.000.000.
 
-## V6.3.2 Erweiterungen
+## V6.3.3 Erweiterungen
 
 Neu sind Live-Spielerstatus mit Durchschnittsstack, automatische Turnierphasen, dreifaches helles Blinken beim Blindwechsel, Push/Fold-Lernmodus, ICM-Lernmodus, gespeicherte Hände und Trainingsstatistik nach Kategorien.
 
-## V6.3.2 Qualitätsausbau
+## V6.3.3 Qualitätsausbau
 
 Neu sind Range-Matrix, Schwierigkeitsgrade, SPR-Rechner, Gegnerprofile, Blind-Steal-/Defense-Trainer, Schritt-für-Schritt-Hand-Replayer und ein kopierbarer Session-/Turnierbericht. Der Kopfbereich zeigt den Produktnamen und die Version getrennt; Copyright steht nur noch unten.
 
-## V6.3.2
+## V6.3.3
 Spielerzahl und Endzeit sind zwischen Punkt 1 und 2 bidirektional synchronisiert. Der Live-Status übernimmt die Start-Spielerzahl. Gesamtchips werden aus dem in Punkt 1 berechneten Startstack multipliziert mit Starts inklusive erwarteter Rebuys abgeleitet.
 
-## V6.3.2
+## V6.3.3
 Der Timer ist in der Oberfläche für jeden Nutzer bearbeitbar; es gibt keine Organisator-/Administrator-Sperre für Spielerzahl, Endzeit, Startlevel oder Timeraktionen.
+
+## V6.3.3
+Im Stackrechner wird der Gesamtwert des Startstacks pro Spieler zusätzlich deutlich als „Jeder Spieler erhält insgesamt“ ausgegeben.
