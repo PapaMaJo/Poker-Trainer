@@ -84,3 +84,6 @@ input,select{color:#fff;background:#343a3c;border-color:#68736f}select option{co
 
 /* V6.9.1 direct, reliable voting */
 .availabilityNameBox{display:block;max-width:520px}.fridayList.lockedCalendar{opacity:1}.fridayActions [data-vote]{background:#2f7657}.fridayChoice.myVote .fridayActions [data-vote]{background:#734040}
+
+/* V6.10.0 Punkt 5 standalone */
+.p5Dates{display:grid;gap:8px;margin-top:12px}.p5Friday,.p5Event,.p5History{background:#303638;border:1px solid #68736f;border-radius:12px;padding:10px;margin-top:8px}.p5Friday{display:grid;grid-template-columns:1.1fr 1fr auto;gap:10px;align-items:center}.p5Friday.selected{background:#2f5f4c;border-color:#76e0ad}.p5Friday small,.p5Event small{display:block;color:#b9d8ca;margin-top:3px}.p5Names{display:flex;flex-wrap:wrap;gap:5px}.p5Names span{background:#252b2d;border-radius:999px;padding:4px 7px;font-size:.75rem}.p5Friday button,.p5Join button{width:auto;margin:0}.p5Event{display:grid;gap:8px}.p5Join{display:grid;grid-template-columns:1fr auto;gap:8px}.p5History{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}@media(max-width:680px){.p5Friday{grid-template-columns:1fr}.p5Friday button{width:100%}.p5Join{grid-template-columns:1fr}}
