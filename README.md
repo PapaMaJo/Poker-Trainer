@@ -55,3 +55,7 @@ Ergänzt wurden Pot-Odds- und Call-Rechner, Stacktiefen-Erklärung, genauere Geg
 ## Dezentes Pokerdesign
 
 Die großflächige Casino-Hintergrundversion wurde verworfen. Das Farbschema ist jetzt grau mit grünen Akzenten. Oben rechts liegen dezent drei Pokerkarten. Unten links liegen dekorative LE-Pokerstars-Chips mit Beispielwerten aus dem Chipkoffer: 1.000, 25.000, 100.000 und 1.000.000.
+
+## Kontrast- und Grafikpass
+
+Die Schriftfarbe der Oberfläche ist jetzt durchgängig weiß. Grün wird als matter Flächen-, Rahmen- und Akzentton verwendet. Die unteren linken Chips sind keine CSS-Kreise mehr, sondern eine realistische Stapelgrafik mit LE-Pokerstars-Aufdruck und den Beispielwerten 1.000, 25.000, 100.000 und 1.000.000.
