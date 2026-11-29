@@ -20,9 +20,9 @@ Bereich 3 enthält jetzt bebilderte Kartenbeispiele für alle zehn Handkategorie
 
 Nach dem Start wird der komplette Zeitplan bis zur geplanten Endzeit angezeigt. Jede Zeile zeigt Level, Uhrzeit und Small Blind/Big Blind. Das aktuelle Level wird hervorgehoben. Im Timer steigt der Big Blind nie über 1.000.000.
 
-## V6.6.0 Oberfläche
+## V6.7.1 Oberfläche
 
-Überschrift: LE Pokerstars V6.6.0, mit kleinem Hinweis „copyright by MaJo“. Während ein Timer läuft, bleibt auf allen Bereichen ein kleiner Timer am Rand sichtbar. Antippen öffnet die vollständige Timeransicht; von dort führt „Startseite“ wieder zurück.
+Überschrift: LE Pokerstars V6.7.1, mit kleinem Hinweis „copyright by MaJo“. Während ein Timer läuft, bleibt auf allen Bereichen ein kleiner Timer am Rand sichtbar. Antippen öffnet die vollständige Timeransicht; von dort führt „Startseite“ wieder zurück.
 
 Poker-Spitznamen wurden unter den Fachbegriffen ergänzt.
 
@@ -60,35 +60,43 @@ Die großflächige Casino-Hintergrundversion wurde verworfen. Das Farbschema ist
 
 Die Schriftfarbe der Oberfläche ist jetzt durchgängig weiß. Grün wird als matter Flächen-, Rahmen- und Akzentton verwendet. Die unteren linken Chips sind keine CSS-Kreise mehr, sondern eine realistische Stapelgrafik mit LE-Pokerstars-Aufdruck und den Beispielwerten 1.000, 25.000, 100.000 und 1.000.000.
 
-## V6.6.0 Erweiterungen
+## V6.7.1 Erweiterungen
 
 Neu sind Live-Spielerstatus mit Durchschnittsstack, automatische Turnierphasen, dreifaches helles Blinken beim Blindwechsel, Push/Fold-Lernmodus, ICM-Lernmodus, gespeicherte Hände und Trainingsstatistik nach Kategorien.
 
-## V6.6.0 Qualitätsausbau
+## V6.7.1 Qualitätsausbau
 
 Neu sind Range-Matrix, Schwierigkeitsgrade, SPR-Rechner, Gegnerprofile, Blind-Steal-/Defense-Trainer, Schritt-für-Schritt-Hand-Replayer und ein kopierbarer Session-/Turnierbericht. Der Kopfbereich zeigt den Produktnamen und die Version getrennt; Copyright steht nur noch unten.
 
-## V6.6.0
+## V6.7.1
 Spielerzahl und Endzeit sind zwischen Punkt 1 und 2 bidirektional synchronisiert. Der Live-Status übernimmt die Start-Spielerzahl. Gesamtchips werden aus dem in Punkt 1 berechneten Startstack multipliziert mit Starts inklusive erwarteter Rebuys abgeleitet.
 
-## V6.6.0
+## V6.7.1
 Der Timer ist in der Oberfläche für jeden Nutzer bearbeitbar; es gibt keine Organisator-/Administrator-Sperre für Spielerzahl, Endzeit, Startlevel oder Timeraktionen.
 
-## V6.6.0
+## V6.7.1
 Im Stackrechner wird der Gesamtwert des Startstacks pro Spieler zusätzlich deutlich als „Jeder Spieler erhält insgesamt“ ausgegeben.
 
-## V6.6.0 Terminfindung
+## V6.7.1 Terminfindung
 
 Punkt 5 bietet eine Freitags-Terminplanung mit Uhrzeit, optionalem Platzlimit, Namensbuchung, Teilnehmerzähler und Löschfunktionen. Buchungen werden in der ZIP-Version lokal im Browser gespeichert; echte geräteübergreifende Synchronisierung benötigt einen gemeinsamen Onlinedatenspeicher.
 
-## V6.6.0 Terminfindung Plus
+## V6.7.1 Terminfindung Plus
 
 Vor der eigentlichen Terminplanung können Privatpersonen für kommende Freitage mit Namen „Ich kann“-Stimmen abgeben. Die Freitage mit den meisten Stimmen werden hervorgehoben. Fest geplante Pokerabende haben einen Lebenszyklus von „In Planung“ über „Tisch bestellt“ und „Termin bestätigt“ bis „Abgeschlossen“, inklusive Reservierungsnotiz, Teilnehmerliste und Sieger/2./3. Platz.
 
-## V6.6.0 Startseiten-Terminstatus
+## V6.7.1 Startseiten-Terminstatus
 
 Auf der Startseite erscheint der nächste künftige Termin, wenn er „In Planung“, „Tisch bestellt“ oder „Termin bestätigt“ ist. Bei „Tisch bestellt“ wird zusätzlich die editierbare Zahl der reservierten Tischplätze angezeigt. Die maximale Teilnehmerzahl ist fest auf 13 begrenzt.
 
-## V6.6.0 gemeinsamer Onlinespeicher
+## V6.7.1 gemeinsamer Onlinespeicher
 
 Terminabstimmung, Buchungen, Status, Tischplätze und Platzierungen werden über eine gemeinsame Supabase-Tabelle gespeichert und alle fünf Sekunden sowie beim Zurückkehren zur Seite aktualisiert. Vor der Veröffentlichung müssen in online-config.js Projekt-URL, Publishable/Anon-Key und eine private Room-ID eingetragen sowie online-store.sql einmal im Supabase SQL Editor ausgeführt werden. Ohne diese Einrichtung zeigt Punkt 5 einen klaren Konfigurationshinweis und speichert nicht mehr nur lokal.
+
+## V6.7.1 Kalenderansicht
+
+Die Terminabstimmung zeigt nun einen echten Kalender über die nächsten acht Wochen. Nach Eingabe des Namens lassen sich ausschließlich die enthaltenen Freitage markieren; jede Stimme erhöht den sichtbaren Zähler. Die Standardzeit ist 17:00 Uhr. Die Bezeichnung wird automatisch als Monat/Jahr gebildet, beispielsweise 1/27 für einen Termin im Januar 2027.
+
+## V6.7.1 Teilnehmerzahl
+
+In der Terminfindung steht die Teilnehmerzahl standardmäßig auf 8 und kann bis maximal 15 eingestellt werden. Ein zusätzlicher Hinweis auf die Maximalgrenze wird in der Oberfläche nicht angezeigt.
