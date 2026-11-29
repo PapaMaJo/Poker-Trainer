@@ -39,3 +39,9 @@ Punkt 1 verwendet jetzt eine geplante Endzeit statt einer Spieldauer. Die Endzei
 Auch Punkt 1 (Turnierplaner) ist auf maximal Small Blind 500.000 / Big Blind 1.000.000 begrenzt. Höhere Blindstufen werden dort nicht mehr geplant.
 
 Punkt 1 plant wie Punkt 2 die maximale Blindstufe 500.000 / 1.000.000 mindestens 30 Minuten vor der geplanten Endzeit ein.
+
+## Spielerzahl synchron
+
+Die in Punkt 1 eingegebene Spielerzahl (2–15) wird automatisch in Punkt 2 übernommen. Sie wird im Timerzustand mitgespeichert und bei der Blindplanung berücksichtigt. Existiert bereits ein gespeicherter/laufender Timer, gilt dessen Spielerzahl als maßgeblicher Wert und wird zurück nach Punkt 1 synchronisiert.
+
+Wenn Rebuy in Punkt 1 auf Nein steht, ist die Vorauswahl für erwartete Rebuys 0 und wird beim Umschalten auf Nein wieder auf 0 gesetzt.
