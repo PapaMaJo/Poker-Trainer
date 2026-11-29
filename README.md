@@ -52,6 +52,6 @@ PIN-Bereich: PIN anzeigen, grüne Entsperrt-Bestätigung und erneute Sperre beim
 
 Ergänzt wurden Pot-Odds- und Call-Rechner, Stacktiefen-Erklärung, genauere Gegneraktionen, Bet-Sizing-Orientierung, ausführliche Begriffserklärungen und ein zufälliger Entscheidungs-Trainingsmodus mit Fold/Call/Raise und Feedback.
 
-## Oberfläche und Teilen
+## Dezentes Pokerdesign
 
-Auf der Startseite gibt es unten einen schnell kopierbaren Link zur normalen Startseite. Zusätzlich wird ein Poker-Hintergrundbild lokal mitgeliefert, damit alle Seiten weniger steril wirken.
+Die großflächige Casino-Hintergrundversion wurde verworfen. Das Farbschema ist jetzt grau mit grünen Akzenten. Oben rechts liegen dezent drei Pokerkarten. Unten links liegen dekorative LE-Pokerstars-Chips mit Beispielwerten aus dem Chipkoffer: 1.000, 25.000, 100.000 und 1.000.000.
