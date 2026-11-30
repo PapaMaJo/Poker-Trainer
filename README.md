@@ -204,3 +204,7 @@ In der MaJo-Verwaltung gibt es bei aktiven Terminen den Button „Status über W
 ## V7.0.1 Timer auf dem Handy
 
 Der Blind-Timer wurde für Smartphones überarbeitet: größere und zuverlässig antippbare Bedienelemente, explizite Button-Typen, Touch-Unterstützung für den Start, robustere Auswertung der mobilen Datums-/Zeiteingabe sowie eine deutlich größere, nicht umbrechende Timeranzeige. Die kompakte Timerleiste nutzt auf schmalen Displays die verfügbare Breite.
+
+## V7.0.2 iPhone-Timer
+
+Abgelaufene Timerstände werden beim Öffnen automatisch entfernt und nicht mehr als „Ende 00:00“ eingeblendet. Der Mini-Timer erscheint nur während eines laufenden Timers, sitzt oberhalb der Safari-Bedienleiste und öffnet zuverlässig die vollständige Timerseite. Startschaltfläche, Endzeiteingabe und laufende Zeit wurden für die iPhone-Bedienung vergrößert.

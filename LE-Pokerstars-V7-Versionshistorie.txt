@@ -97,3 +97,7 @@ Version 7.0.0
 
 Version 7.0.1
 Timer-Mobilfix: Der Timer kann auf Touch-Geräten zuverlässig gestartet werden. Die Zeitanzeige, Bedienelemente und kompakte Timerleiste wurden für kleine Smartphone-Displays vergrößert und angepasst.
+
+
+Version 7.0.2
+iPhone-Timer-Fix: Alte abgelaufene Timerstände werden automatisch entfernt. Der Timer lässt sich auf dem iPhone über die große Startschaltfläche starten, wird größer dargestellt und der Mini-Timer bleibt oberhalb der Safari-Leiste sichtbar.
