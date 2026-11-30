@@ -105,3 +105,7 @@ iPhone-Timer-Fix: Alte abgelaufene Timerstände werden automatisch entfernt. Der
 
 Version 7.0.3
 iPhone-Abbruch korrigiert: Der Beenden-Button reagiert auf Touch-Eingaben, entfernt den laufenden Timer sofort aus der Anzeige und löscht die aktiven Timerparameter aus der Adresse.
+
+
+Version 7.1.0
+Blind-Timer vollständig neu aufgebaut: einfache und robuste Bedienung auf PC und iPhone, einzelne Klick-Ereignisse, sauberes Starten, bestätigtes Beenden, Fortsetzen, Blindplan und Mini-Timer.

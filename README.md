@@ -212,3 +212,7 @@ Abgelaufene Timerstände werden beim Öffnen automatisch entfernt und nicht mehr
 ## V7.0.3 iPhone-Timer beenden
 
 Der Beenden-Button reagiert jetzt auch auf direkte Touch-/Pointer-Eingaben. Nach Bestätigung werden Zeitintervall, URL-Timerdaten, große Timeranzeige, Blindplan und Mini-Timer sofort entfernt. Der gespeicherte Stand bleibt für eine spätere Fortsetzung erhalten.
+
+## V7.1.0 Timer-Neuaufbau
+
+Der Blind-Timer wurde vollständig neu aufgebaut. Start, Beenden und Fortsetzen verwenden wieder einfache einzelne Klick-Ereignisse. Die Funktionen Endzeit, Blindplan, Mini-Timer, Spielerzahl, gespeicherter Stand und maximale Blinds bleiben erhalten.
