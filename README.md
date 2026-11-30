@@ -220,3 +220,7 @@ Der Blind-Timer wurde vollständig neu aufgebaut. Start, Beenden und Fortsetzen 
 
 ### V7.2.0 gemeinsamer Live-Timer
 Der Blind-Timer wird über den vorhandenen Supabase-Onlinespeicher synchronisiert. Start ist nur ohne aktiven Timer möglich. Pause, Levelsprünge und Beenden erfordern eine Bestätigung. Der Live-Stand erscheint auf allen Geräten und auf der Startseite. Blindwechsel werden dreimal hell angezeigt, ohne Ton. Vor dem Upload muss bei bestehenden Installationen der Migrationsbefehl aus `online-store.sql` einmal im Supabase SQL Editor ausgeführt werden.
+
+
+### V7.2.1 Qualitätsprüfung
+Doppelte ältere Termin- und Online-Logik wurde aus `app.js` entfernt, damit ausschließlich `point5-simple.js` die Terminfindung steuert. Die doppelte Blindwechsel-Benachrichtigung wurde entfernt. Der Sekunden-Takt bleibt nun auch dann aktiv, wenn ein anderer Teilnehmer den gemeinsamen Timer später startet. Dekografiken wurden für eine schnellere Handyansicht verkleinert und optimiert.

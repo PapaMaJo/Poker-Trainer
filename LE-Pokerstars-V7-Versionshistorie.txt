@@ -113,3 +113,7 @@ Blind-Timer vollständig neu aufgebaut: einfache und robuste Bedienung auf PC un
 
 Version 7.2.0
 Gemeinsamer Supabase-Live-Timer mit Startschutz, bestätigter Pause, Fortsetzen, bestätigten Levelwechseln, bestätigtem Beenden, Startseiten-Live-Anzeige und dreifachem hellem Blinken ohne Ton.
+
+
+Version 7.2.1
+Qualitäts- und Stabilitätsupdate: doppelte alte Terminlogik, doppelter Online-Abruf und doppelte Blindwechselanzeige entfernt. Gemeinsamer Timer reagiert auf Starts anderer Geräte flüssiger. Karten- und Chipgrafiken für schnellere Mobilgeräte optimiert.
