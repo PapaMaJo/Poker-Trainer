@@ -99,3 +99,6 @@ input,select{color:#fff;background:#343a3c;border-color:#68736f}select option{co
 
 /* V6.12.2 MaJo Terminverwaltung */
 .p5Cancel{background:#7b3434!important;border-color:#b85c5c!important;color:#fff!important;justify-self:start}.p5Cancel:hover{background:#963e3e!important}
+
+/* V6.13.0 vereinfachte Terminfindung */
+.p5VoteCard{border-color:#5abf8d}.p5Steps{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#253b33;border:1px solid #4f8e71;border-radius:10px;padding:10px 12px;margin:8px 0 14px}.p5Steps b{color:#d9f6e8}.p5NameLabel{max-width:520px;display:block}.p5Best{display:grid;gap:5px;margin:12px 0;padding:12px;border-radius:10px;background:#4b4423;border:1px solid #d5bd51;color:#fff4b0}.p5Friday button{font-weight:850;min-width:190px;background:#2f7657}.p5Friday.selected button{background:#734040}.p5Friday button:disabled{background:#4b5152;opacity:.65}.p5AdminPanel{background:#283c35;border:1px solid #56b786;border-radius:12px;padding:12px;margin-bottom:12px}.p5AdminPanel h3{margin-top:0}.p5ParticipationHelp{margin:0;padding:8px 10px;border-radius:8px;background:#252b2d;color:#cfe6da;font-size:.82rem}.p5StatusControl{max-width:320px}.p5StatusControl select:disabled{opacity:.8;cursor:not-allowed}@media(max-width:680px){.p5Steps span{display:none}.p5Steps{display:grid}.p5Friday button{min-width:0}}
