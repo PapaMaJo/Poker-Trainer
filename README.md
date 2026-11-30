@@ -200,3 +200,7 @@ Beim Laden werden Stimmen mit einem Datum vor heute automatisch aus der Abstimmu
 ## V7.0.0 WhatsApp-Anbindung
 
 In der MaJo-Verwaltung gibt es bei aktiven Terminen den Button „Status über WhatsApp teilen“. Er erstellt aus dem aktuellen Terminstatus eine Nachricht mit Status, Datum, Uhrzeit, Tisch-/Personenzahl und Teilnehmern und öffnet WhatsApp über den offiziellen Click-to-Chat-Mechanismus mit vorausgefülltem Text. Die gewünschte WhatsApp-Gruppe wird anschließend in WhatsApp ausgewählt; das tatsächliche Senden bleibt eine bewusste Nutzeraktion.
+
+## V7.0.1 Timer auf dem Handy
+
+Der Blind-Timer wurde für Smartphones überarbeitet: größere und zuverlässig antippbare Bedienelemente, explizite Button-Typen, Touch-Unterstützung für den Start, robustere Auswertung der mobilen Datums-/Zeiteingabe sowie eine deutlich größere, nicht umbrechende Timeranzeige. Die kompakte Timerleiste nutzt auf schmalen Displays die verfügbare Breite.
