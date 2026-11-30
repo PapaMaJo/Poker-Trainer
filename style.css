@@ -90,3 +90,9 @@ input,select{color:#fff;background:#343a3c;border-color:#68736f}select option{co
 
 /* V6.11.0 voting cycle and richer ticker */
 .p5Friday.favorite{border-color:#e4c85a;box-shadow:0 0 0 2px #e4c85a44}.p5Favorite{display:block;color:#f2d86c;font-size:.78rem;margin:3px 0}.p5Friday button:disabled{opacity:.55;cursor:not-allowed}
+
+/* V6.11.1 returning voter selector */
+#p5KnownName{width:100%}
+
+/* V6.12.0 Terminfindung als eigener Startseiten-Hauptpunkt */
+.home{display:block!important}.scheduleHero{width:100%;display:grid!important;grid-template-columns:auto 1fr auto!important;align-items:center;text-align:left;gap:14px;margin:0 0 18px!important;padding:18px 20px!important;background:linear-gradient(135deg,#174c38,#267456)!important;border:2px solid #6de1a8!important;box-shadow:0 10px 28px #0006,0 0 0 1px #6de1a833 inset!important}.scheduleHero:hover{transform:translateY(-2px);box-shadow:0 14px 34px #0008,0 0 20px #55d69244!important}.scheduleHeroIcon{font-size:2rem}.scheduleHeroText{display:flex;flex-direction:column;gap:4px}.scheduleHeroText b{font-size:1.18rem;color:#fff}.scheduleHeroText>span{font-size:.86rem;color:#d4eee2}.scheduleHeroGo{font-weight:800;color:#b9f5d5}.homeTools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.homeTools button{width:100%;height:100%}@media(max-width:680px){.scheduleHero{grid-template-columns:auto 1fr!important}.scheduleHeroGo{grid-column:2}.homeTools{grid-template-columns:1fr}}
