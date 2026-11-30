@@ -105,3 +105,6 @@ input,select{color:#fff;background:#343a3c;border-color:#68736f}select option{co
 
 /* V6.13.1 editierbare Tischplaetze */
 .p5AdminEventEdit{display:grid;grid-template-columns:minmax(180px,1fr) minmax(180px,1fr) auto;gap:8px;align-items:end}.p5AdminEventEdit button{margin:0}@media(max-width:680px){.p5AdminEventEdit{grid-template-columns:1fr}}
+
+/* V7.0.0 WhatsApp-Status */
+.p5WhatsApp{display:grid;gap:5px;margin:10px 0;padding:10px;border:1px solid #39a86b;border-radius:10px;background:#173c2a}.p5WhatsApp button{background:#1f8f52!important;border-color:#47cb7e!important;font-weight:850}.p5WhatsApp small{color:#bfe7cf}
