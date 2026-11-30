@@ -224,3 +224,7 @@ Der Blind-Timer wird über den vorhandenen Supabase-Onlinespeicher synchronisier
 
 ### V7.2.1 Qualitätsprüfung
 Doppelte ältere Termin- und Online-Logik wurde aus `app.js` entfernt, damit ausschließlich `point5-simple.js` die Terminfindung steuert. Die doppelte Blindwechsel-Benachrichtigung wurde entfernt. Der Sekunden-Takt bleibt nun auch dann aktiv, wenn ein anderer Teilnehmer den gemeinsamen Timer später startet. Dekografiken wurden für eine schnellere Handyansicht verkleinert und optimiert.
+
+
+### V7.2.2 WhatsApp & Startseite
+WhatsApp-Statusmeldungen enthalten nun zusätzlich den direkten Link zur veröffentlichten Webseite. Der zentrale Startseitenbereich heißt jetzt kürzer „Pokerabend-Planung“.

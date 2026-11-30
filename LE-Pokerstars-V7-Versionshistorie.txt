@@ -117,3 +117,7 @@ Gemeinsamer Supabase-Live-Timer mit Startschutz, bestätigter Pause, Fortsetzen,
 
 Version 7.2.1
 Qualitäts- und Stabilitätsupdate: doppelte alte Terminlogik, doppelter Online-Abruf und doppelte Blindwechselanzeige entfernt. Gemeinsamer Timer reagiert auf Starts anderer Geräte flüssiger. Karten- und Chipgrafiken für schnellere Mobilgeräte optimiert.
+
+
+Version 7.2.2
+WhatsApp-Status um Webseiten-Link ergänzt. Startseitenbereich in „Pokerabend-Planung“ umbenannt.
