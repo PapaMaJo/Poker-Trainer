@@ -101,3 +101,7 @@ Timer-Mobilfix: Der Timer kann auf Touch-Geräten zuverlässig gestartet werden.
 
 Version 7.0.2
 iPhone-Timer-Fix: Alte abgelaufene Timerstände werden automatisch entfernt. Der Timer lässt sich auf dem iPhone über die große Startschaltfläche starten, wird größer dargestellt und der Mini-Timer bleibt oberhalb der Safari-Leiste sichtbar.
+
+
+Version 7.0.3
+iPhone-Abbruch korrigiert: Der Beenden-Button reagiert auf Touch-Eingaben, entfernt den laufenden Timer sofort aus der Anzeige und löscht die aktiven Timerparameter aus der Adresse.

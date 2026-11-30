@@ -208,3 +208,7 @@ Der Blind-Timer wurde für Smartphones überarbeitet: größere und zuverlässig
 ## V7.0.2 iPhone-Timer
 
 Abgelaufene Timerstände werden beim Öffnen automatisch entfernt und nicht mehr als „Ende 00:00“ eingeblendet. Der Mini-Timer erscheint nur während eines laufenden Timers, sitzt oberhalb der Safari-Bedienleiste und öffnet zuverlässig die vollständige Timerseite. Startschaltfläche, Endzeiteingabe und laufende Zeit wurden für die iPhone-Bedienung vergrößert.
+
+## V7.0.3 iPhone-Timer beenden
+
+Der Beenden-Button reagiert jetzt auch auf direkte Touch-/Pointer-Eingaben. Nach Bestätigung werden Zeitintervall, URL-Timerdaten, große Timeranzeige, Blindplan und Mini-Timer sofort entfernt. Der gespeicherte Stand bleibt für eine spätere Fortsetzung erhalten.
