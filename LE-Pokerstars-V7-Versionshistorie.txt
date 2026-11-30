@@ -109,3 +109,7 @@ iPhone-Abbruch korrigiert: Der Beenden-Button reagiert auf Touch-Eingaben, entfe
 
 Version 7.1.0
 Blind-Timer vollständig neu aufgebaut: einfache und robuste Bedienung auf PC und iPhone, einzelne Klick-Ereignisse, sauberes Starten, bestätigtes Beenden, Fortsetzen, Blindplan und Mini-Timer.
+
+
+Version 7.2.0
+Gemeinsamer Supabase-Live-Timer mit Startschutz, bestätigter Pause, Fortsetzen, bestätigten Levelwechseln, bestätigtem Beenden, Startseiten-Live-Anzeige und dreifachem hellem Blinken ohne Ton.

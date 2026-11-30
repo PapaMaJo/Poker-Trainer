@@ -216,3 +216,7 @@ Der Beenden-Button reagiert jetzt auch auf direkte Touch-/Pointer-Eingaben. Nach
 ## V7.1.0 Timer-Neuaufbau
 
 Der Blind-Timer wurde vollständig neu aufgebaut. Start, Beenden und Fortsetzen verwenden wieder einfache einzelne Klick-Ereignisse. Die Funktionen Endzeit, Blindplan, Mini-Timer, Spielerzahl, gespeicherter Stand und maximale Blinds bleiben erhalten.
+
+
+### V7.2.0 gemeinsamer Live-Timer
+Der Blind-Timer wird über den vorhandenen Supabase-Onlinespeicher synchronisiert. Start ist nur ohne aktiven Timer möglich. Pause, Levelsprünge und Beenden erfordern eine Bestätigung. Der Live-Stand erscheint auf allen Geräten und auf der Startseite. Blindwechsel werden dreimal hell angezeigt, ohne Ton. Vor dem Upload muss bei bestehenden Installationen der Migrationsbefehl aus `online-store.sql` einmal im Supabase SQL Editor ausgeführt werden.
