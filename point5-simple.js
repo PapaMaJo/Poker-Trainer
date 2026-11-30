@@ -13,11 +13,12 @@
   const daysUntil = d => Math.max(0,Math.ceil((new Date(d+'T12:00:00')-new Date(todayIso()+'T12:00:00'))/86400000));
   const connected = () => /^https:\/\/.+\.supabase\.co$/.test(cfg.supabaseUrl||'') && String(cfg.supabaseKey||'').length>20 && String(cfg.roomId||'').length>7;
   async function req(path, opt={}) { const r=await fetch(`${cfg.supabaseUrl}/rest/v1/${path}`,{...opt,headers:{apikey:cfg.supabaseKey,Authorization:`Bearer ${cfg.supabaseKey}`,'Content-Type':'application/json',Prefer:'return=representation',...(opt.headers||{})}}); if(!r.ok) throw new Error(`${r.status} ${await r.text()}`); const t=await r.text(); return t?JSON.parse(t):null; }
+  async function cleanupPastVotes(){const today=todayIso(),before=state.votes.length;state.votes=state.votes.filter(v=>v.date>=today);if(state.votes.length!==before)await save('votes');}
   async function load() {
     render();
     const st=$('#p5Status');
-    if(!connected()){st.innerHTML='<b>Onlinespeicher nicht eingerichtet.</b> Bitte online-config.js prüfen.';return;}
-    try { const rows=await req(`le_poker_state?room_id=eq.${encodeURIComponent(cfg.roomId)}&select=room_id,votes,events`); if(rows.length){state.votes=Array.isArray(rows[0].votes)?rows[0].votes:[];state.events=Array.isArray(rows[0].events)?rows[0].events:[];} else {await req('le_poker_state',{method:'POST',body:JSON.stringify({room_id:cfg.roomId,votes:[],events:[]})});} st.innerHTML='<b>Onlinespeicher verbunden.</b> Änderungen sind für alle Geräte sichtbar.'; render(); }
+    if(!connected()){await cleanupPastVotes();render();st.innerHTML='<b>Onlinespeicher nicht eingerichtet.</b> Bitte online-config.js prüfen.';return;}
+    try { const rows=await req(`le_poker_state?room_id=eq.${encodeURIComponent(cfg.roomId)}&select=room_id,votes,events`); if(rows.length){state.votes=Array.isArray(rows[0].votes)?rows[0].votes:[];state.events=Array.isArray(rows[0].events)?rows[0].events:[];} else {await req('le_poker_state',{method:'POST',body:JSON.stringify({room_id:cfg.roomId,votes:[],events:[]})});} st.innerHTML='<b>Onlinespeicher verbunden.</b> Änderungen sind für alle Geräte sichtbar.'; await cleanupPastVotes(); render(); }
     catch(e){st.innerHTML=`<b>Online-Verbindung fehlgeschlagen:</b> ${esc(e.message)}`;}
   }
   async function save(field) { if(!connected()) return; state.saving=true; try { const body={updated_at:new Date().toISOString()};body[field]=state[field];await req(`le_poker_state?room_id=eq.${encodeURIComponent(cfg.roomId)}`,{method:'PATCH',body:JSON.stringify(body)});$('#p5Status').innerHTML='<b>Gespeichert.</b> Für alle Geräte sichtbar.';} catch(e){$('#p5Status').innerHTML=`<b>Speichern fehlgeschlagen:</b> ${esc(e.message)}`;} finally{state.saving=false;} }
