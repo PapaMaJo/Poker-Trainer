@@ -228,3 +228,7 @@ Doppelte ältere Termin- und Online-Logik wurde aus `app.js` entfernt, damit aus
 
 ### V7.2.2 WhatsApp & Startseite
 WhatsApp-Statusmeldungen enthalten nun zusätzlich den direkten Link zur veröffentlichten Webseite. Der zentrale Startseitenbereich heißt jetzt kürzer „Pokerabend-Planung“.
+
+
+### V7.3.0 Marken- und Designupdate
+Das neue LE-Pokerstars-Logo ist zentral in den Kopfbereich integriert. Titel und Versionsanzeige wurden als ruhige Markenleiste neu gestaltet. Grau, Anthrazit, Silber und mattes Grün bestimmen das Erscheinungsbild. Karten- und Chipdekoration bleiben erhalten, treten aber hinter Logo und Bedienung zurück. Das Logo wird außerdem als Browser- und Apple-Touch-Icon verwendet.

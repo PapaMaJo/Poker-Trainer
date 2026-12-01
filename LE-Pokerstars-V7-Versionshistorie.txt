@@ -121,3 +121,7 @@ Qualitäts- und Stabilitätsupdate: doppelte alte Terminlogik, doppelter Online-
 
 Version 7.2.2
 WhatsApp-Status um Webseiten-Link ergänzt. Startseitenbereich in „Pokerabend-Planung“ umbenannt.
+
+
+Version 7.3.0
+Designupdate: neues LE-Pokerstars-Logo prominent in die Kopfzeile integriert, Startseite visuell aufgeräumt, Pokerabend-Planung als zentraler Bereich betont, Dekografiken zurückgenommen und Logo als Browser-/Apple-Touch-Icon ergänzt.

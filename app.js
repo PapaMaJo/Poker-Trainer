@@ -54,7 +54,7 @@ function unlockTrainer(){const input=$('#pinInput').value;const err=$('#pinError
 $('#unlockTrainer').addEventListener('click',unlockTrainer);
 $('#pinInput').addEventListener('keydown',e=>{if(e.key==='Enter')unlockTrainer()});
 
-// V7.2.2 shared Supabase live timer.
+// V7.3.0 shared Supabase live timer.
 const TIMER_STORAGE='pokerBlindTimerV720',TIMER_BLINDS=BLINDS.filter(b=>b[1]<=1000000),TIMER_CFG=window.LE_POKER_ONLINE||{},TIMER_TABLE='le_poker_state';
 let timerInterval=null,lastAlarmLevel=-1,sharedTimerState=null,timerWriteBusy=false;
 function populateTimerLevels(){const e=$('#timerStartLevel');e.innerHTML='';TIMER_BLINDS.forEach((b,i)=>e.add(new Option(`Level ${i+1}: ${formatNum(b[0])} / ${formatNum(b[1])}`,i)))}
@@ -162,7 +162,7 @@ function renderReplay(){const hs=replayHands(),h=hs[replayIndex];if(!h){$('#repl
 $('#replaySelect').addEventListener('change',()=>{replayIndex=+$('#replaySelect').value||0;replayStep=0;renderReplay()});$('#replayPrev').addEventListener('click',()=>{replayStep--;renderReplay()});$('#replayNext').addEventListener('click',()=>{replayStep++;renderReplay()});
 // refresh replay whenever a hand is saved
 $('#saveCurrentHand').addEventListener('click',()=>setTimeout(()=>{populateReplay();renderReplay()},30));populateReplay();renderReplay();
-function createReport(){const live=jsonLoad(LIVE_KEY,liveDefault()),timer=activeState(),winner=$('#reportWinner').value.trim()||'–',second=$('#reportSecond').value.trim()||'–',third=$('#reportThird').value.trim()||'–',rebuys=Math.max(0,+$('#reportRebuys').value||0),hands=replayHands().length,statsNow=stats(),end=timer?.end?new Date(timer.end).toLocaleString('de-DE'):'nicht festgelegt';const text=`LE Pokerstars Pokerabend Manager · Version 7.2.2\nSessionbericht ${new Date().toLocaleString('de-DE')}\n\nGestartete Spieler: ${live.start}\nVerbleibend/bei Abschluss: ${live.remaining}\nRebuys: ${rebuys}\nGeplante Endzeit: ${end}\n\nPlatz 1: ${winner}\nPlatz 2: ${second}\nPlatz 3: ${third}\n\nGespeicherte Hände: ${hands}\nTrainingsaufgaben: ${statsNow.played}, davon richtig: ${statsNow.correct}\n\nNotizen: ${$('#reportNotes').value.trim()||'–'}`;$('#sessionReport').textContent=text;return text}
+function createReport(){const live=jsonLoad(LIVE_KEY,liveDefault()),timer=activeState(),winner=$('#reportWinner').value.trim()||'–',second=$('#reportSecond').value.trim()||'–',third=$('#reportThird').value.trim()||'–',rebuys=Math.max(0,+$('#reportRebuys').value||0),hands=replayHands().length,statsNow=stats(),end=timer?.end?new Date(timer.end).toLocaleString('de-DE'):'nicht festgelegt';const text=`LE Pokerstars Pokerabend Manager · Version 7.3.0\nSessionbericht ${new Date().toLocaleString('de-DE')}\n\nGestartete Spieler: ${live.start}\nVerbleibend/bei Abschluss: ${live.remaining}\nRebuys: ${rebuys}\nGeplante Endzeit: ${end}\n\nPlatz 1: ${winner}\nPlatz 2: ${second}\nPlatz 3: ${third}\n\nGespeicherte Hände: ${hands}\nTrainingsaufgaben: ${statsNow.played}, davon richtig: ${statsNow.correct}\n\nNotizen: ${$('#reportNotes').value.trim()||'–'}`;$('#sessionReport').textContent=text;return text}
 $('#createReport').addEventListener('click',createReport);$('#copyReport').addEventListener('click',async()=>{const t=$('#sessionReport').textContent||createReport();try{await navigator.clipboard.writeText(t);$('#copyReport').textContent='Bericht kopiert ✓';setTimeout(()=>$('#copyReport').textContent='Bericht kopieren',1600)}catch(e){$('#sessionReport').focus()}});
 
 // V6.3.2: Timer editing is intentionally unrestricted in the UI.
