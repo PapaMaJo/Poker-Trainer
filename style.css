@@ -135,3 +135,6 @@ input,select{color:#fff;background:#343a3c;border-color:#68736f}select option{co
 footer{border-top:1px solid rgba(203,210,206,.13);margin-top:24px;padding-top:16px}.copyright{color:#99a6a0!important;letter-spacing:.03em}
 @media(max-width:640px){.brandHeader{padding:14px 12px 16px;border-radius:17px}.brandIdentity{gap:12px}.brandLogo{width:92px}.brandCopy strong{font-size:1.38rem}.brandCopy>span{font-size:.86rem}.brandCopy .appVersion{font-size:.7rem;margin-top:4px}.cornerCards{opacity:.13!important}.chipStacks{opacity:.14!important}.scheduleHero{border-radius:15px}.scheduleHeroIcon{font-size:1.35rem}.back{padding-left:42px!important}.back::before{width:24px;height:24px}}
 @media(max-width:390px){.brandLogo{width:78px}.brandIdentity{gap:9px}.brandCopy strong{font-size:1.18rem}.brandCopy>span{font-size:.76rem}.brandCopy .appVersion{font-size:.64rem}}
+
+/* V7.3.2 subtle brand badges on decorative cards and chips */
+.cardsMiniBrand,.chipsMiniBrand{position:absolute;pointer-events:none;z-index:1;width:clamp(25px,3.4vw,43px);height:auto;opacity:.76;filter:drop-shadow(0 2px 3px #0008)}.cardsMiniBrand{right:8%;top:13%;transform:rotate(11deg)}.chipsMiniBrand{left:6%;bottom:10%;transform:rotate(-7deg)}@media(max-width:640px){.cardsMiniBrand,.chipsMiniBrand{width:23px;opacity:.65}.cardsMiniBrand{right:8%;top:8%}.chipsMiniBrand{left:6%;bottom:8%}}

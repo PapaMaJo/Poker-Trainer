@@ -232,3 +232,8 @@ WhatsApp-Statusmeldungen enthalten nun zusätzlich den direkten Link zur veröff
 
 ### V7.3.0 Marken- und Designupdate
 Das neue LE-Pokerstars-Logo ist zentral in den Kopfbereich integriert. Titel und Versionsanzeige wurden als ruhige Markenleiste neu gestaltet. Grau, Anthrazit, Silber und mattes Grün bestimmen das Erscheinungsbild. Karten- und Chipdekoration bleiben erhalten, treten aber hinter Logo und Bedienung zurück. Das Logo wird außerdem als Browser- und Apple-Touch-Icon verwendet.
+
+### V7.3.1 Spielerzahl-Eingabe
+Die Spielerzahl in Punkt 1 und 2 wird erst nach abgeschlossener Eingabe geprüft. Während des Tippens sind leere Zwischenwerte erlaubt. Bei ungültigen Zahlen wird der zuletzt gültige Wert wiederhergestellt.
+
+V7.3.2: Spielerzahl nur in Punkt 1 editierbar; Punkt 2 zeigt sie an. Kleine LE-Logos als dezente Markenakzente über Karten und Chips.
