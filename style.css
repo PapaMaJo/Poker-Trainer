@@ -138,3 +138,6 @@ footer{border-top:1px solid rgba(203,210,206,.13);margin-top:24px;padding-top:16
 
 /* V7.3.2 subtle brand badges on decorative cards and chips */
 .cardsMiniBrand,.chipsMiniBrand{position:absolute;pointer-events:none;z-index:1;width:clamp(25px,3.4vw,43px);height:auto;opacity:.76;filter:drop-shadow(0 2px 3px #0008)}.cardsMiniBrand{right:8%;top:13%;transform:rotate(11deg)}.chipsMiniBrand{left:6%;bottom:10%;transform:rotate(-7deg)}@media(max-width:640px){.cardsMiniBrand,.chipsMiniBrand{width:23px;opacity:.65}.cardsMiniBrand{right:8%;top:8%}.chipsMiniBrand{left:6%;bottom:8%}}
+
+/* V7.3.3 dealer draw */
+.dealerDraw{margin-top:18px;border-color:#4e9b75;background:linear-gradient(145deg,#28332e,#252b2d)}.dealerDraw h2{margin-bottom:7px}.dealerDrawCount{font-weight:800;color:#d4f5e4}.dealerDrawResult{margin-top:13px;padding:17px 12px;border-radius:12px;border:1px solid #5a9877;background:#183b2d;text-align:center;font-size:clamp(1.05rem,3.5vw,1.4rem);font-weight:850;color:#fff;min-height:65px}.dealerDraw button:disabled{opacity:.6;cursor:wait}@media(max-width:560px){.dealerDraw button{min-height:56px}}

@@ -237,3 +237,6 @@ Das neue LE-Pokerstars-Logo ist zentral in den Kopfbereich integriert. Titel und
 Die Spielerzahl in Punkt 1 und 2 wird erst nach abgeschlossener Eingabe geprüft. Während des Tippens sind leere Zwischenwerte erlaubt. Bei ungültigen Zahlen wird der zuletzt gültige Wert wiederhergestellt.
 
 V7.3.2: Spielerzahl nur in Punkt 1 editierbar; Punkt 2 zeigt sie an. Kleine LE-Logos als dezente Markenakzente über Karten und Chips.
+
+### V7.3.3 Dealer-Auslosung
+In Punkt 1 kann der erste Dealer zufällig aus den zentral eingestellten 2 bis 15 Spielern ausgelost werden. Das Ergebnis bleibt beim Seitenwechsel und nach erneutem Öffnen im selben Browser gespeichert. Eine erneute Auslosung erfordert eine Bestätigung.
