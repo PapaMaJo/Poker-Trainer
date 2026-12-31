@@ -193,3 +193,6 @@ body.lastMinute .timerDisplay,body.lastMinute .homeLiveTimer,body.lastMinute .mi
 /* Winner card, made for a screenshot. */
 .winnerBox{padding:22px 16px;border:2px solid #cbd2ce;border-radius:18px;background:radial-gradient(circle at 50% 0,#2f7657,#183b2d 60%,#101514)}.winnerBox img{width:112px;height:auto;filter:drop-shadow(0 8px 12px #0008)}.winnerBox em{display:block;margin-top:10px;font-style:normal;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem;color:#cbd2ce}.winnerBox b{margin:4px 0 8px;font-size:clamp(1.7rem,8vw,2.4rem);line-height:1.1;overflow-wrap:anywhere}.winnerBox span{font-size:1.1rem;font-weight:700}.winnerBox small{margin-top:12px;color:#cbd2ce}
 body{min-height:100vh}.nextEventHome small{font-weight:500}
+
+/* V7.8.2 chip swaps in the timer */
+.timerChips{margin:12px 6px 4px;padding:10px;border:1px solid #e8b64c;border-radius:10px;font-weight:700}.swapNote{margin-top:3px;color:#ffd98f}

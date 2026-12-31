@@ -227,3 +227,16 @@ Kein neues SQL-Skript nötig.
 Version 7.8.1
 - Chip-Symbole in den echten Farben des Chipkoffers: 1.000 gelb, 5.000 grau, 10.000 orange, 25.000 schwarz, 100.000 pink; Plaques 250.000 grün, 500.000 hellblau, 1.000.000 rot. Farbnamen auch in der Stack-Tabelle und beim Chipwechsel.
 Kein neues SQL-Skript nötig.
+
+Version 7.8.2
+Gründliche Durchsicht:
+- Trainer widerspruchsfrei: Starthand-Tabelle, Push/Fold und Blindspiel benutzen dieselben Tabellen wie „Hand prüfen“. Starke Hände werden bei 13 bis 20 BB und beim Re-Steal nicht mehr gefoldet.
+- Draws genauer: keine Overcards bei Taschenpaaren, kein Straight Draw bei fertiger Straße, A-2-3-4 und J-Q-K-A richtig als Gutshot, doppelter Gutshot erkannt.
+- Handeingabe in den Rechnern toleranter (AK, 9As, 10, D und B) und mit Hinweis bei Tippfehlern.
+- Startstacks mit Rebuy bei 9 und 10 Spielern angepasst, damit der Chipkoffer auch reicht, wenn alle nachkaufen.
+- Rebuy-Angaben werden sofort übernommen. Ein veralteter Turnierplan verschwindet nach Änderungen.
+- Startseite zeigt den nächsten Pokerabend, auch wenn bei einem alten das Ergebnis fehlt.
+- MaJo kann falsche Ergebnisse löschen. Nachgetragene Ergebnisse dürfen nicht in der Zukunft liegen.
+- Chipwechsel aus den Blinds berechnet: 1.000er sind ab 5.000/10.000 überflüssig, 5.000er und 10.000er ab 25.000/50.000, 25.000er und 100.000er ab 250.000/500.000. Getauscht wird möglichst in einer Pause. Der Wechselplan steht jetzt auch im Blind-Timer, mit Hinweis im passenden Moment.
+- Zu zweit geht das Preisgeld komplett an den Sieger. Spitznamen sortiert.
+Kein neues SQL-Skript nötig.
