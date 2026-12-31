@@ -223,3 +223,7 @@ Designpflege, Grundlook unverändert:
 - Chip-Symbole in den Stack-Tabellen (Farben nach der Chip-Grafik), Siegerkarte mit Logo.
 - Lose Mini-Logos über Karten und Chips entfernt.
 Kein neues SQL-Skript nötig.
+
+Version 7.8.1
+- Chip-Symbole in den echten Farben des Chipkoffers: 1.000 gelb, 5.000 grau, 10.000 orange, 25.000 schwarz, 100.000 pink; Plaques 250.000 grün, 500.000 hellblau, 1.000.000 rot. Farbnamen auch in der Stack-Tabelle und beim Chipwechsel.
+Kein neues SQL-Skript nötig.
