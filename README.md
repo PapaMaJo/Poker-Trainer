@@ -1,11 +1,11 @@
 # LE Pokerstars | Pokerabend Manager
 
-Version 7.4.0 · private Webseite für Pokerabende (HTML, CSS, JavaScript auf GitHub Pages, Supabase als gemeinsamer Onlinespeicher).
+Version 7.6.1 · private Webseite für Pokerabende (HTML, CSS, JavaScript auf GitHub Pages, Supabase als gemeinsamer Onlinespeicher).
 
 ## Bereiche
 
-- **Pokerabend-Planung:** acht kommende Freitage, Abstimmung, Terminstatus, Teilnehmer, Ergebnisse, WhatsApp-Status.
-- **1. Stackgrößen-Rechner:** zentrale Spielerzahl (2 bis 15), Rebuys, Startstacks, Blindplan, Preisgeld, Dealer-Auslosung.
+- **Pokerabend-Planung:** acht kommende Freitage und am Spieltag der heutige Abend, Abstimmung, Terminstatus, Teilnehmer, Ergebnisse, Status und Siegermeldung über WhatsApp.
+- **1. Stackgrößen-Rechner:** zentrale Spielerzahl (2 bis 15), Rebuys, Startstacks, Blindplan, Preisgeld, gemeinsame Spielerliste, Dealer-Auslosung mit Namen.
 - **2. Gemeinsamer Blind-Timer:** Start, Pause, Raucher- und Pullerpause, geplante Pausen, Levelwechsel, Verlängerung und Live-Turnierstatus für alle Geräte.
 - **3. Hilfen & Tipps:** Begriffe, Handwertungen, Tisch-Slang.
 - **4. Pokertrainer:** Analyse, Push/Fold, ICM, Ranges, SPR, Hand-Replayer, Bericht.
@@ -14,8 +14,8 @@ Version 7.4.0 · private Webseite für Pokerabende (HTML, CSS, JavaScript auf Gi
 
 | Speicher | Inhalt |
 |---|---|
-| Supabase, Tabelle `le_poker_state` | Stimmen, Termine, Ergebnisse, Timer; bei laufendem Timer auch Spielerzahl, aktive Spieler und Rebuys |
-| Nur im jeweiligen Browser | Planwerte und Live-Status ohne laufenden Timer, Dealer-Auslosung, gespeicherte Hände, Trainingsstatistik |
+| Supabase, Tabelle `le_poker_state` | Stimmen, Termine, Ergebnisse, Timer, Spielerliste mit Ausgeschiedenen, Dealer-Auslosung; bei laufendem Timer auch Spielerzahl, aktive Spieler und Rebuys |
+| Nur im jeweiligen Browser | Eigener Name, Planwerte und Live-Status ohne laufenden Timer und ohne Spielerliste, gespeicherte Hände, Trainingsstatistik |
 
 Jede Online-Änderung wird auf den neuesten Stand angewendet und nur gespeichert, wenn inzwischen niemand anders gespeichert hat (Vergleich über `updated_at`). Sonst wird sie automatisch wiederholt.
 
@@ -27,7 +27,7 @@ Jede Online-Änderung wird auf den neuesten Stand angewendet und nur gespeichert
 
 1. Dateien aus dem Paket ins GitHub-Repository hochladen und vorhandene ersetzen.
 2. Die vorhandene `online-config.js` **nicht** ersetzen oder löschen. Sie fehlt im Paket absichtlich.
-3. Seite auf allen Geräten neu laden und prüfen, ob „Version 7.4.0“ angezeigt wird.
+3. Seite auf allen Geräten neu laden und prüfen, ob „Version 7.6.1“ angezeigt wird.
 
 ## Neu einrichten
 
@@ -36,6 +36,7 @@ Jede Online-Änderung wird auf den neuesten Stand angewendet und nur gespeichert
 
 ## Bekannte Grenzen
 
+- „Bildschirm anlassen“ braucht einen aktuellen Browser (iPhone ab iOS 16.4) und kann im Stromsparmodus vom Gerät abgelehnt werden.
 - Trainer-PIN und der Name „MaJo“ sind nur einfache Sichtsperren, kein echter Zugriffsschutz.
 - Die Regeln in `online-store.sql` erlauben jedem mit dem öffentlichen Schlüssel Lesen und Ändern.
 - Der Turnierplan in Punkt 1 ist eine Vorschau ab dem aktuellen Zeitpunkt. Verbindlich ist der Blindplan des laufenden Timers in Punkt 2.

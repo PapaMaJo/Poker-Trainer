@@ -157,3 +157,24 @@ Pausen und Verlängerung im gemeinsamen Blind-Timer:
 - Nach der Endzeit läuft der Timer als Verlängerung auf dem höchsten Level weiter, bis jemand verlängert oder beendet. Vergessene Timer verschwinden nach sechs Stunden.
 - Mini-Timer auf großen iPhones (z. B. 16 Pro Max) nicht mehr über die halbe Seite gestreckt.
 Kein neues SQL-Skript nötig.
+
+Version 7.5.0
+Spielerliste mit Namen:
+- Zusagen des nächsten Pokerabends mit einem Tipp übernehmen, Gäste ergänzen, Absagen streichen. Die Spielerzahl stellt sich danach von selbst ein. Ohne Liste gilt weiter die eingegebene Spielerzahl.
+- Dealer-Auslosung mit Namen. Das Ergebnis ist jetzt auf allen Geräten sichtbar.
+- Ausscheiden durch Antippen des Namens, mit automatischer Platzierung und Rücknahme.
+- Steht der Sieger fest, werden Platz 1 bis 3 in das Ergebnisformular übernommen und dort bewusst gespeichert.
+- Listen ohne laufenden Timer verfallen drei Tage nach der letzten Änderung.
+Kein neues SQL-Skript nötig.
+
+Version 7.6.0
+- Ergebnis über WhatsApp teilen: fertige Siegermeldung aus dem Live-Turnierstatus (alle Plätze) oder aus „Letzte Ergebnisse“ (Platz 1 bis 3). Gruppe wählen und Senden bleibt beim Nutzer.
+- Bildschirm bleibt an, solange ein Timer läuft und die Seite geöffnet ist. Pro Gerät abschaltbar.
+Kein neues SQL-Skript nötig.
+
+Version 7.6.1
+- Am Spieltag bleibt der heutige Pokerabend in der Abstimmung, damit Zu- und Absagen noch möglich sind.
+- Blind-Timer: Bei laufendem Timer stehen Uhr und Bedienung oben, Einstellungen sind eingeklappt. Nicht benötigte Knöpfe werden ausgeblendet. Der Mini-Timer erscheint dort nur, wenn die große Uhr nicht zu sehen ist.
+- Der eigene Name in der Pokerabend-Planung wird auf dem Gerät gemerkt.
+- Logo, Karten und Chips für schnelleres Laden verkleinert.
+Kein neues SQL-Skript nötig.
