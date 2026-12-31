@@ -161,3 +161,7 @@ footer{border-top:1px solid rgba(203,210,206,.13);margin-top:24px;padding-top:16
 .timerSettings{margin-top:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px}.timerSettings summary{cursor:pointer;font-weight:800;min-height:32px;display:list-item;padding:4px 0}#timer .timerDisplay{margin-top:4px}#timer .timerButtons{margin-top:14px;grid-template-columns:1fr 1fr!important}#timer .timerButtons button{margin:0}#timer #startTimer{grid-column:1/-1}#timer .breakBox .timerButtons{margin-top:8px}
 body[data-page=timer] .homeLiveTimer,body[data-page=timer] .homeCopyLink{display:none!important}body[data-page=timer].clockVisible .miniTimer{display:none!important}
 .timerCard{display:flex;flex-direction:column}.timerCard.running .timerSettings{order:1}#timer .timerCard>.timerButtons #extendTimer{grid-column:1/-1}#timer .breakBox label{margin:10px 0 4px}@media(max-width:360px){#timer .timerButtons button{font-size:.88rem!important;padding:10px 4px}}
+
+/* V7.6.2 */
+body[data-page]:not([data-page=home]) .homeCopyLink{display:none!important}.toolResult:empty,.sessionReport:empty{display:none}.planInputs{margin-top:14px}#timer .breakBox .timerButtons button{padding:13px 6px;white-space:nowrap}
+.updateBanner{position:relative;z-index:2;background:#1f8f52;border:2px solid #55d692}

@@ -1,6 +1,6 @@
 # LE Pokerstars | Pokerabend Manager
 
-Version 7.6.1 · private Webseite für Pokerabende (HTML, CSS, JavaScript auf GitHub Pages, Supabase als gemeinsamer Onlinespeicher).
+Version 7.6.2 · private Webseite für Pokerabende (HTML, CSS, JavaScript auf GitHub Pages, Supabase als gemeinsamer Onlinespeicher).
 
 ## Bereiche
 
@@ -21,13 +21,13 @@ Jede Online-Änderung wird auf den neuesten Stand angewendet und nur gespeichert
 
 ## Dateien
 
-`index.html`, `style.css`, `app.js` (Rechner, Timer, Live-Status, Trainer), `point5-simple.js` (Pokerabend-Planung), `ranges.json`, `online-config.js` (Zugang), `online-store.sql` (Tabelle), drei PNG-Grafiken.
+`index.html`, `style.css`, `app.js` (Rechner, Timer, Live-Status, Trainer), `point5-simple.js` (Pokerabend-Planung), `ranges.json`, `version.json` (Versionsnummer für die automatische Aktualisierung; muss zu `APP_VERSION` in `app.js` passen), `online-config.js` (Zugang), `online-store.sql` (Tabelle), drei PNG-Grafiken.
 
 ## Aktualisieren
 
 1. Dateien aus dem Paket ins GitHub-Repository hochladen und vorhandene ersetzen.
 2. Die vorhandene `online-config.js` **nicht** ersetzen oder löschen. Sie fehlt im Paket absichtlich.
-3. Seite auf allen Geräten neu laden und prüfen, ob „Version 7.6.1“ angezeigt wird.
+3. Seite auf allen Geräten neu laden und prüfen, ob „Version 7.6.2“ angezeigt wird.
 
 ## Neu einrichten
 
@@ -39,7 +39,7 @@ Jede Online-Änderung wird auf den neuesten Stand angewendet und nur gespeichert
 - „Bildschirm anlassen“ braucht einen aktuellen Browser (iPhone ab iOS 16.4) und kann im Stromsparmodus vom Gerät abgelehnt werden.
 - Trainer-PIN und der Name „MaJo“ sind nur einfache Sichtsperren, kein echter Zugriffsschutz.
 - Die Regeln in `online-store.sql` erlauben jedem mit dem öffentlichen Schlüssel Lesen und Ändern.
-- Der Turnierplan in Punkt 1 ist eine Vorschau ab dem aktuellen Zeitpunkt. Verbindlich ist der Blindplan des laufenden Timers in Punkt 2.
+- Der Turnierplan in Punkt 1 ist eine Vorschau ab dem geplanten Beginn. Verbindlich ist der Blindplan des laufenden Timers in Punkt 2.
 - Die Trainerempfehlungen sind vereinfachte Lernhilfen.
 
 Änderungen stehen in `LE-Pokerstars-V7-Versionshistorie.txt`.

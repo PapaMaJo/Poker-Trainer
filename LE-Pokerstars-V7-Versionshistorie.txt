@@ -178,3 +178,15 @@ Version 7.6.1
 - Der eigene Name in der Pokerabend-Planung wird auf dem Gerät gemerkt.
 - Logo, Karten und Chips für schnelleres Laden verkleinert.
 Kein neues SQL-Skript nötig.
+
+Version 7.6.2
+Verständlichkeit und Logik:
+- Der Turnierplan rechnet ab dem geplanten Beginn (Vorgabe 17:00) statt ab dem Moment des Antippens und zeigt Uhrzeiten.
+- Spielerliste steht im Stackgrößen-Rechner an erster Stelle, weil sie die Spielerzahl bestimmt.
+- Gesamtchips lesbar formatiert, mit Hinweis auf enthaltene erwartete Rebuys.
+- Pokerabend-Planung: Status-Auswahl nur noch für MaJo, Ergebnis erst ab dem Spieltag, kein Formular für einen neuen Termin, solange einer feststeht. Abschließen ohne Platzierungen fragt nach.
+- Menünamen, Überschriften und Hinweise vereinheitlicht. Meldungen erscheinen dort, wo getippt wurde.
+- Die Seite erkennt neue Versionen selbst (version.json) und lädt sich beim Öffnen neu. Ist sie schon offen, erscheint ein Hinweis zum Antippen.
+- 25 weitere Spitznamen unter „Kuriose Pokernamen & Tisch-Slang“.
+- Leere Ergebnisfelder im Trainer ausgeblendet, Kartenfarben in den Hilfen richtig beschrieben.
+Kein neues SQL-Skript nötig.
