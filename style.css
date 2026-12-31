@@ -171,3 +171,25 @@ body[data-page]:not([data-page=home]) .homeCopyLink{display:none!important}.tool
 .fold>summary,.innerFold>summary{cursor:pointer;font-weight:800;min-height:44px;padding:8px 0}.fold>summary{font-size:1.15rem}.fold>summary small{font-weight:400;margin-top:3px}.innerFold{margin-top:12px;padding:4px 12px;border:1px solid var(--line);border-radius:12px}.innerFold[open]{padding-bottom:12px}.decisionButtons button:disabled{opacity:.55;cursor:default}
 @media(max-width:600px){.rangeMatrix{grid-template-columns:repeat(13,minmax(0,1fr));gap:2px}.rangeCell{font-size:clamp(.42rem,2.3vw,.66rem)}}
 .tips{padding-left:20px;margin:8px 0 18px}.tips li{margin-bottom:9px;line-height:1.4}
+
+/* ===== V7.8.0 design polish ===== */
+/* Readable main buttons: white on a darker green (contrast above 4.5:1). */
+button{background:#1d8552}
+/* Slim sticky bar instead of the large header inside a section. */
+body[data-page]:not([data-page=home]) .brandHeader,body[data-page]:not([data-page=home]) .nextEventHome,body[data-page]:not([data-page=home]) .homeLiveTimer{display:none!important}
+.page>.back{position:sticky;top:0;z-index:20;width:100%;margin:0 0 12px;padding-top:12px!important;padding-bottom:12px!important;text-align:left;background:#252b29;border:1px solid rgba(203,210,206,.18);border-radius:0 0 14px 14px;box-shadow:0 6px 16px #0006}
+#timer{padding-top:0}
+body.homeLiveVisible:not([data-page]) .miniTimer,body[data-page=home].homeLiveVisible .miniTimer{display:none!important}
+/* Next event as a fixed card. */
+.nextEventHome{display:grid;gap:4px;justify-items:start;text-align:left;background:#303638}.nextEventHome strong{font-size:1.12rem}.nextEventHome small{font-size:.88rem;line-height:1.35;overflow-wrap:anywhere}
+/* Timer progress and last minute. */
+.timerBar{height:8px;margin:4px 8px 12px;border-radius:8px;background:#ffffff1f;overflow:hidden}.timerBar i{display:block;height:100%;width:0;border-radius:8px;background:#55d692;transition:width 1s linear}
+body.lastMinute .timerDisplay,body.lastMinute .homeLiveTimer,body.lastMinute .miniTimer{border-color:#e8b64c}body.lastMinute #timerClock,body.lastMinute #homeLiveClock,body.lastMinute #miniTimerClock{color:#ffd27a}body.lastMinute .timerBar i{background:#e8b64c}
+@media(prefers-reduced-motion:reduce){.timerBar i{transition:none}}
+/* Compact voting rows; green means "I am in". */
+.p5Dates{gap:6px}.p5Friday{grid-template-columns:1fr auto!important;gap:6px 10px;margin-top:0;padding:8px 10px}.p5Friday small{margin-top:2px}.p5Friday small .p5Favorite{display:inline;margin:0}.p5Friday .p5Names{grid-column:1/-1}.p5Friday button,.p5Friday.selected button{width:auto;min-width:112px;min-height:44px;margin:0;padding:8px 12px;background:#ffffff18;border:1px solid #76a08e}.p5Friday.selected button{background:#1d8552;border-color:#76e0ad}.p5Friday.selected{background:#294a3c}
+/* Chips next to their values. */
+.chipCell{display:inline-flex;align-items:center;gap:9px;white-space:nowrap}.chipIcon{flex:none;width:22px;height:22px;border-radius:50%;background:#8b9591;border:4px dashed #eef1ef;box-shadow:0 1px 3px #0008}.chipIcon.c1k{background:#5b6063}.chipIcon.c25k{background:#0f6b3c}.chipIcon.c100k{background:#e9ebea;border-color:#0f6b3c}.chipIcon.c1m{background:#1b1f20;border-color:#2f8a57}
+/* Winner card, made for a screenshot. */
+.winnerBox{padding:22px 16px;border:2px solid #cbd2ce;border-radius:18px;background:radial-gradient(circle at 50% 0,#2f7657,#183b2d 60%,#101514)}.winnerBox img{width:112px;height:auto;filter:drop-shadow(0 8px 12px #0008)}.winnerBox em{display:block;margin-top:10px;font-style:normal;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem;color:#cbd2ce}.winnerBox b{margin:4px 0 8px;font-size:clamp(1.7rem,8vw,2.4rem);line-height:1.1;overflow-wrap:anywhere}.winnerBox span{font-size:1.1rem;font-weight:700}.winnerBox small{margin-top:12px;color:#cbd2ce}
+body{min-height:100vh}.nextEventHome small{font-weight:500}

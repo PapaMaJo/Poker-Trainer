@@ -212,3 +212,14 @@ Version 7.7.1
 - Fachbegriffe von 12 auf 80 erweitert, darunter Limpen, 3-Bet, Steal, Kicker, Range, Bubble und Tilt, nach sechs Themen sortiert und aufklappbar.
 - Grundtipps für Anfänger inhaltlich überarbeitet: 15 Tipps in drei Gruppen mit Rechenbeispielen. Handwertungen um Regeln zu Farben und zur Straße mit Ass ergänzt.
 Kein neues SQL-Skript nötig.
+
+Version 7.8.0
+Designpflege, Grundlook unverändert:
+- Hauptknöpfe in dunklerem Grün mit gut lesbarer Schrift; in Punkt 1 ist nur der nächste sinnvolle Schritt hervorgehoben.
+- Unterseiten mit schmaler, mitlaufender Leiste „Startseite“ statt großem Kopf.
+- Nächster Termin als feste Karte statt Laufschrift; Antippen öffnet die Planung.
+- Timer mit Fortschrittsbalken und Farbwechsel in der letzten Minute.
+- Abstimmung in kompakten Zeilen, eigene Zusagen grün.
+- Chip-Symbole in den Stack-Tabellen (Farben nach der Chip-Grafik), Siegerkarte mit Logo.
+- Lose Mini-Logos über Karten und Chips entfernt.
+Kein neues SQL-Skript nötig.
