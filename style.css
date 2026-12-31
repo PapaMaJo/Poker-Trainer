@@ -141,3 +141,11 @@ footer{border-top:1px solid rgba(203,210,206,.13);margin-top:24px;padding-top:16
 
 /* V7.3.3 dealer draw */
 .dealerDraw{margin-top:18px;border-color:#4e9b75;background:linear-gradient(145deg,#28332e,#252b2d)}.dealerDraw h2{margin-bottom:7px}.dealerDrawCount{font-weight:800;color:#d4f5e4}.dealerDrawResult{margin-top:13px;padding:17px 12px;border-radius:12px;border:1px solid #5a9877;background:#183b2d;text-align:center;font-size:clamp(1.05rem,3.5vw,1.4rem);font-weight:850;color:#fff;min-height:65px}.dealerDraw button:disabled{opacity:.6;cursor:wait}@media(max-width:560px){.dealerDraw button{min-height:56px}}
+
+/* V7.3.4: hidden areas must really disappear (start menu, rebuy field), whatever display rule they have. */
+[hidden]{display:none!important}
+
+/* V7.4.0 breaks */
+.breakBox{margin-top:16px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#28332e}.breakBox h3{margin:0 0 4px}.breakBox .help{margin-bottom:0}.timerDisplay.onBreak{border-color:#55d692;background:#183b2d}.timerSchedule .breakRow{background:#28332e}.timerSchedule .breakRow.currentRow{background:#2f7657}
+/* Large iPhones (431 to 560 px): the mini timer was stretched over the page. */
+@media(max-width:560px){.miniTimer{top:auto}}

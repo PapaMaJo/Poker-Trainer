@@ -133,3 +133,27 @@ Version 7.3.2: Zentrale Spielerzahl-Eingabe in Punkt 1; Anzeige in Punkt 2; deze
 
 Version 7.3.3
 Ersten Dealer per Knopfdruck fair auslosen; Spielerzahl aus Punkt 1, Animation, Speicherung im Browser und Sicherheitsabfrage beim erneuten Auslosen.
+
+Version 7.3.4
+Fehlerbehebung ohne Designänderung:
+- Aktive Spieler folgen der zentralen Spielerzahl (vorher blieb die Anzeige z. B. bei 6 von 10 stehen). Bereits Ausgeschiedene bleiben ausgeschieden.
+- Spielerzahl, Rebuys und Endzeit bleiben nach dem Neuladen erhalten.
+- Bei laufendem Timer sind aktive Spieler, Spielerzahl und Rebuys auf allen Geräten gleich. Änderungen der Spielerzahl werden dann bestätigt.
+- Gleichzeitige Stimmen und Timeraktionen überschreiben sich nicht mehr.
+- Halb ausgefüllte Ergebnisse werden beim automatischen Aktualisieren nicht mehr gelöscht.
+- Eine falsch gestellte Geräteuhr beendet den gemeinsamen Timer nicht mehr. Levelsprünge in der Pause kosten keine Spielzeit mehr.
+- Gesamtchips und Durchschnittsstack werden immer aus dem aktuellen Startstack berechnet.
+- Teilnehmer eines vergangenen, noch offenen Termins bleiben erhalten.
+- Trainer: Empfehlungen gegen Limper und nach Raise plus Call ergänzt; Push/Fold gegen Raise einheitlich 77+, AK; gleichfarbige Hände im Blindspiel richtig bewertet.
+- Das Startmenü wird beim Öffnen eines Bereichs wieder ausgeblendet; vorher stand der Bereich darunter. „Erwartete Rebuys“ erscheint nur noch bei erlaubtem Rebuy.
+- Platzhalter in online-config.js werden erkannt. README neu gefasst.
+Kein neues SQL-Skript nötig.
+
+Version 7.4.0
+Pausen und Verlängerung im gemeinsamen Blind-Timer:
+- Spontane Raucherpause und Pullerpause (5, 10 oder 15 Minuten) mit Countdown auf allen Geräten, automatischem Weiterlaufen, „+5 Minuten“ und vorzeitigem Beenden. Das geplante Ende verschiebt sich um die Pause.
+- Geplante Pausen: keine, 5, 10 oder 15 Minuten nach jedem 2., 3. oder 4. Level, innerhalb der geplanten Endzeit und höchstens ein Viertel der Levelzeit. Überspringen ist möglich. Punkt 1 verwendet dieselbe Einstellung.
+- „15 Minuten verlängern“: Das aktuelle Level bleibt erhalten, die Restzeit wird neu verteilt.
+- Nach der Endzeit läuft der Timer als Verlängerung auf dem höchsten Level weiter, bis jemand verlängert oder beendet. Vergessene Timer verschwinden nach sechs Stunden.
+- Mini-Timer auf großen iPhones (z. B. 16 Pro Max) nicht mehr über die halbe Seite gestreckt.
+Kein neues SQL-Skript nötig.
