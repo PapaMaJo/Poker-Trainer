@@ -1,14 +1,14 @@
 # LE Pokerstars | Pokerabend Manager
 
-Version 7.6.2 · private Webseite für Pokerabende (HTML, CSS, JavaScript auf GitHub Pages, Supabase als gemeinsamer Onlinespeicher).
+Version 7.7.0 · private Webseite für Pokerabende (HTML, CSS, JavaScript auf GitHub Pages, Supabase als gemeinsamer Onlinespeicher).
 
 ## Bereiche
 
-- **Pokerabend-Planung:** acht kommende Freitage und am Spieltag der heutige Abend, Abstimmung, Terminstatus, Teilnehmer, Ergebnisse, Status und Siegermeldung über WhatsApp.
+- **Pokerabend-Planung:** acht kommende Freitage und am Spieltag der heutige Abend, Abstimmung, Terminstatus, Teilnehmer, Ergebnisse, Status und Siegermeldung über WhatsApp, Turnierbericht.
 - **1. Stackgrößen-Rechner:** zentrale Spielerzahl (2 bis 15), Rebuys, Startstacks, Blindplan, Preisgeld, gemeinsame Spielerliste, Dealer-Auslosung mit Namen.
 - **2. Gemeinsamer Blind-Timer:** Start, Pause, Raucher- und Pullerpause, geplante Pausen, Levelwechsel, Verlängerung und Live-Turnierstatus für alle Geräte.
 - **3. Hilfen & Tipps:** Begriffe, Handwertungen, Tisch-Slang.
-- **4. Pokertrainer:** Analyse, Push/Fold, ICM, Ranges, SPR, Hand-Replayer, Bericht.
+- **4. Pokertrainer:** Hand prüfen, Üben, Starthände, Rechner (Push/Fold, Blinds, SPR, ICM), gespeicherte Hände mit Replayer.
 
 ## Wo liegen die Daten?
 
@@ -27,7 +27,7 @@ Jede Online-Änderung wird auf den neuesten Stand angewendet und nur gespeichert
 
 1. Dateien aus dem Paket ins GitHub-Repository hochladen und vorhandene ersetzen.
 2. Die vorhandene `online-config.js` **nicht** ersetzen oder löschen. Sie fehlt im Paket absichtlich.
-3. Seite auf allen Geräten neu laden und prüfen, ob „Version 7.6.2“ angezeigt wird.
+3. Seite auf allen Geräten neu laden und prüfen, ob „Version 7.7.0“ angezeigt wird.
 
 ## Neu einrichten
 
@@ -39,7 +39,7 @@ Jede Online-Änderung wird auf den neuesten Stand angewendet und nur gespeichert
 - „Bildschirm anlassen“ braucht einen aktuellen Browser (iPhone ab iOS 16.4) und kann im Stromsparmodus vom Gerät abgelehnt werden.
 - Trainer-PIN und der Name „MaJo“ sind nur einfache Sichtsperren, kein echter Zugriffsschutz.
 - Die Regeln in `online-store.sql` erlauben jedem mit dem öffentlichen Schlüssel Lesen und Ändern.
-- Der Turnierplan in Punkt 1 ist eine Vorschau ab dem geplanten Beginn. Verbindlich ist der Blindplan des laufenden Timers in Punkt 2.
+- Der Turnierplan in Punkt 1 ist eine Vorschau ab dem Moment des Antippens. Verbindlich ist der Blindplan des laufenden Timers in Punkt 2.
 - Die Trainerempfehlungen sind vereinfachte Lernhilfen.
 
 Änderungen stehen in `LE-Pokerstars-V7-Versionshistorie.txt`.

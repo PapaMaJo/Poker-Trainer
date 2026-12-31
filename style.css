@@ -165,3 +165,8 @@ body[data-page=timer] .homeLiveTimer,body[data-page=timer] .homeCopyLink{display
 /* V7.6.2 */
 body[data-page]:not([data-page=home]) .homeCopyLink{display:none!important}.toolResult:empty,.sessionReport:empty{display:none}.planInputs{margin-top:14px}#timer .breakBox .timerButtons button{padding:13px 6px;white-space:nowrap}
 .updateBanner{position:relative;z-index:2;background:#1f8f52;border:2px solid #55d692}
+
+/* V7.7.0 trainer tabs and folds */
+.trainerTabs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}.trainerTabs button{margin:0;min-height:48px;padding:8px;background:#ffffff18;border:1px solid var(--line)}.trainerTabs button.active{background:#2f7657;border-color:#55d692}.trainerTabs button:first-child{grid-column:1/-1}@media(min-width:620px){.trainerTabs{grid-template-columns:repeat(5,1fr)}.trainerTabs button:first-child{grid-column:auto}}
+.fold>summary,.innerFold>summary{cursor:pointer;font-weight:800;min-height:44px;padding:8px 0}.fold>summary{font-size:1.15rem}.fold>summary small{font-weight:400;margin-top:3px}.innerFold{margin-top:12px;padding:4px 12px;border:1px solid var(--line);border-radius:12px}.innerFold[open]{padding-bottom:12px}.decisionButtons button:disabled{opacity:.55;cursor:default}
+@media(max-width:600px){.rangeMatrix{grid-template-columns:repeat(13,minmax(0,1fr));gap:2px}.rangeCell{font-size:clamp(.42rem,2.3vw,.66rem)}}

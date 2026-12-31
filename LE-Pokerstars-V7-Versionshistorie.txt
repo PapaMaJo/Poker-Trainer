@@ -190,3 +190,20 @@ Verständlichkeit und Logik:
 - 25 weitere Spitznamen unter „Kuriose Pokernamen & Tisch-Slang“.
 - Leere Ergebnisfelder im Trainer ausgeblendet, Kartenfarben in den Hilfen richtig beschrieben.
 Kein neues SQL-Skript nötig.
+
+Version 7.6.3
+- Turnierplan rechnet immer ab dem Moment des Antippens bis zur geplanten Endzeit (Vorgabe 23:00), weil der Spielbeginn vom gemeinsamen Essen abhängt. Das Feld „Geplanter Beginn“ entfällt.
+- Neuer Knopf „Timer jetzt starten“ direkt im Turnierplan.
+- Eine abgelaufene Endzeit wird beim Zurückkehren zur Seite automatisch auf 23:00 erneuert.
+Kein neues SQL-Skript nötig.
+
+Version 7.7.0
+Pokertrainer aufgeräumt, ohne Funktionen zu streichen:
+- Fünf Bereiche statt elf Kästen untereinander: Hand prüfen, Üben, Starthände, Rechner, Meine Hände.
+- Hand prüfen beginnt mit den Karten; Pot und Einsätze sind freiwillig und eingeklappt.
+- Üben: nie zweimal dieselbe Aufgabe direkt hintereinander, nur die erste Antwort zählt. Die Trefferquote enthält nur noch echte Übungsaufgaben.
+- Rechner einzeln aufklappbar, mit kurzer Erklärung.
+- Endzeit bleibt frei änderbar (Vorgabe 23:00). Uhrzeiten nach Mitternacht werden automatisch dem nächsten Tag zugeordnet.
+- Handmatrix passt vollständig auf das Handy.
+- Turnierbericht steht jetzt in der Pokerabend-Planung unter „Letzte Ergebnisse“ und übernimmt die Plätze aus der Spielerliste.
+Kein neues SQL-Skript nötig.
