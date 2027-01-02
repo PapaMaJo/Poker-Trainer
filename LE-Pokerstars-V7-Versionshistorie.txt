@@ -274,3 +274,10 @@ Neues Aussehen:
 - Der Pokertrainer erklärt die Starthände passend zur neuen Farbe („Orange heißt ...“).
 - Das frühere Logo liegt als le-pokerstars-logo-ALT.png bei.
 An Berechnungen, Timer und Abstimmung wurde nichts geändert. Kein neues SQL-Skript nötig.
+
+Version 7.10.1
+- Die Chips und Plaques in der Ecke stehen enger zusammen.
+- Die Karten oben rechts sind orange statt grün.
+- Das Kalendersymbol neben der Endzeit ist jetzt hell und damit gut sichtbar.
+- Hinweis bei leerer Spielerliste korrigiert: Die Spielerzahl steht unten, nicht oben.
+Kein neues SQL-Skript nötig.
