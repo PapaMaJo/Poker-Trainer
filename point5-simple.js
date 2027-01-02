@@ -42,7 +42,7 @@
       state.votes=row.votes;state.events=row.events;
       st.innerHTML='<b>Onlinespeicher verbunden.</b> Änderungen sind für alle Geräte sichtbar.';render();
       if(state.votes.some(v=>v.date<todayIso())) await change(s=>{s.votes=s.votes.filter(v=>v.date>=todayIso());});
-    } catch(e){st.innerHTML=`<b>Online-Verbindung fehlgeschlagen:</b> ${esc(e.message)}`;}
+    } catch(e){st.innerHTML=`<b>Online-Verbindung fehlgeschlagen.</b> Bitte Internet prüfen. Klappt es bei niemandem, ist die Datenbank vielleicht pausiert: MaJo kann sie im Supabase-Dashboard mit „Resume project“ wieder starten. <small>${esc(e.message)}</small>`;}
   }
   // Applies a change to the newest online data and saves only if nobody else saved in between; otherwise it retries.
   // fn(data) edits the data and may return a message to refuse the change. Resolves to '' on success, else to the message.

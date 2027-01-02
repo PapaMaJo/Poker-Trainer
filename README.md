@@ -1,6 +1,6 @@
 # LE Pokerstars | Pokerabend Manager
 
-Version 7.9.1 · private Webseite für Pokerabende (HTML, CSS, JavaScript auf GitHub Pages, Supabase als gemeinsamer Onlinespeicher).
+Version 7.9.2 · private Webseite für Pokerabende (HTML, CSS, JavaScript auf GitHub Pages, Supabase als gemeinsamer Onlinespeicher).
 
 ## Bereiche
 
@@ -31,7 +31,7 @@ Ziel sind rund 24 Millionen Chips im Spiel, also etwa 24 Big Blinds im höchsten
 
 1. Dateien aus dem Paket ins GitHub-Repository hochladen und vorhandene ersetzen.
 2. Die vorhandene `online-config.js` **nicht** ersetzen oder löschen. Sie fehlt im Paket absichtlich.
-3. Seite auf allen Geräten neu laden und prüfen, ob „Version 7.9.1“ angezeigt wird.
+3. Seite auf allen Geräten neu laden und prüfen, ob „Version 7.9.2“ angezeigt wird.
 
 ## Neu einrichten
 
@@ -43,7 +43,8 @@ Ziel sind rund 24 Millionen Chips im Spiel, also etwa 24 Big Blinds im höchsten
 - „Bildschirm anlassen“ braucht einen aktuellen Browser (iPhone ab iOS 16.4) und kann im Stromsparmodus vom Gerät abgelehnt werden.
 - Trainer-PIN und der Name „MaJo“ sind nur einfache Sichtsperren, kein echter Zugriffsschutz.
 - Die Regeln in `online-store.sql` erlauben jedem mit dem öffentlichen Schlüssel Lesen und Ändern.
-- Der Turnierplan in Punkt 1 ist eine Vorschau ab dem Moment des Antippens. Verbindlich ist der Blindplan des laufenden Timers in Punkt 2.
+- Der Turnierplan in Punkt 1 zeigt denselben Blindplan wie der Timer, gerechnet ab dem Moment des Antippens.
+- Supabase pausiert kostenlose Projekte nach etwa einer Woche ohne Nutzung. Dann im Supabase-Dashboard „Resume project“ wählen; die Daten bleiben erhalten.
 - Die Trainerempfehlungen sind vereinfachte Lernhilfen. Alle Teile des Trainers benutzen dieselben Tabellen aus `ranges.json`.
 
 Änderungen stehen in `LE-Pokerstars-V7-Versionshistorie.txt`.
