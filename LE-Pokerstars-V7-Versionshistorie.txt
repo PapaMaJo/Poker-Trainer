@@ -289,3 +289,11 @@ Version 7.11.0
 - „1 Stimme“ statt „1 Stimmen“, Zahlen mit Komma und Tausenderpunkt (1.500 BB statt 1500.0 BB).
 - Supabase-Wecker als GitHub-Zeitplan, nicht mehr benutzte Datei poker-background.png entfernt.
 Kein neues SQL-Skript nötig.
+
+Version 7.12.0
+- Gruppenpasswort: Die Seite lässt sich mit einem Passwort sperren, das jedes Gerät nur einmal eingeben muss. Geprüft wird es in der Datenbank bei jedem Lesen und Speichern, nicht nur auf der Seite.
+- Beim ersten Öffnen fragt die Seite nach dem Namen. Er steht danach automatisch in der Planung und wird bei „Ich kann“ benutzt. Ändern geht weiterhin im Feld „Dein Name“.
+- Groß- und Kleinschreibung ist beim Passwort egal. In der Datenbank steht es nur als Prüfwert, auf den Geräten ebenfalls. Nur MaJos Gerät merkt es sich lesbar.
+- Beim Teilen des Terminstatus über WhatsApp kann MaJo das Passwort mit einem Haken mitschicken.
+- Solange in der Datenbank kein Passwort gesetzt ist, bleibt die Seite offen wie bisher.
+Neues SQL-Skript: passwortschutz.sql (einmal ausführen).

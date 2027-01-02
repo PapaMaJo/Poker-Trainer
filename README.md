@@ -1,6 +1,6 @@
 # LE Pokerstars | Pokerabend Manager
 
-Version 7.11.0 · private Webseite für Pokerabende (HTML, CSS, JavaScript auf GitHub Pages, Supabase als gemeinsamer Onlinespeicher).
+Version 7.12.0 · private Webseite für Pokerabende (HTML, CSS, JavaScript auf GitHub Pages, Supabase als gemeinsamer Onlinespeicher).
 
 ## Bereiche
 
@@ -25,24 +25,33 @@ Ziel sind rund 24 Millionen Chips im Spiel, also etwa 24 Big Blinds im höchsten
 
 ## Dateien
 
-`index.html`, `style.css`, `app.js` (Rechner, Timer, Live-Status, Trainer), `point5-simple.js` (Pokerabend-Planung), `ranges.json`, `version.json` (Versionsnummer für die automatische Aktualisierung; muss zu `APP_VERSION` in `app.js` passen), `online-config.js` (Zugang), `online-store.sql` (Tabelle), drei PNG-Grafiken. `le-pokerstars-logo-ALT.png` ist das frühere Logo als Reserve und wird nicht benutzt.
+`index.html`, `style.css`, `app.js` (Rechner, Timer, Live-Status, Trainer), `point5-simple.js` (Pokerabend-Planung), `ranges.json`, `version.json` (Versionsnummer für die automatische Aktualisierung; muss zu `APP_VERSION` in `app.js` passen), `zugang.js` (Abfrage des Gruppenpassworts), `online-config.js` (Zugang), `online-store.sql` (Tabelle), `passwortschutz.sql` (Passwortprüfung in der Datenbank), drei PNG-Grafiken. `le-pokerstars-logo-ALT.png` ist das frühere Logo als Reserve und wird nicht benutzt.
 
 ## Aktualisieren
 
 1. Dateien aus dem Paket ins GitHub-Repository hochladen und vorhandene ersetzen.
 2. Die vorhandene `online-config.js` **nicht** ersetzen oder löschen. Sie fehlt im Paket absichtlich.
-3. Seite auf allen Geräten neu laden und prüfen, ob „Version 7.11.0“ angezeigt wird.
+3. Seite auf allen Geräten neu laden und prüfen, ob „Version 7.12.0“ angezeigt wird.
 
 ## Neu einrichten
 
-1. `online-store.sql` einmal im Supabase SQL Editor ausführen.
+1. `online-store.sql` und danach `passwortschutz.sql` einmal im Supabase SQL Editor ausführen.
 2. `online-config.BEISPIEL.js` als `online-config.js` kopieren und Projekt-URL, Publishable/Anon-Key und Raum-ID eintragen. Niemals den `service_role`-Schlüssel verwenden.
+
+## Gruppenpasswort
+
+Geprüft wird in der Datenbank, nicht nur auf der Seite. Im Supabase SQL Editor:
+
+- Setzen oder ändern: `select private.poker_passwort('HIER DEIN PASSWORT');` (mindestens 10 Zeichen). Danach muss es jedes Gerät einmal neu eingeben.
+- Ausschalten: `select private.poker_passwort(null);`
+
+Das Passwort niemals in dieses öffentliche Repository schreiben.
 
 ## Bekannte Grenzen
 
 - „Bildschirm anlassen“ braucht einen aktuellen Browser (iPhone ab iOS 16.4) und kann im Stromsparmodus vom Gerät abgelehnt werden.
 - Trainer-PIN und der Name „MaJo“ sind nur einfache Sichtsperren, kein echter Zugriffsschutz.
-- Die Regeln in `online-store.sql` erlauben jedem mit dem öffentlichen Schlüssel Lesen und Ändern.
+- Wer das Gruppenpasswort kennt, kann alles lesen und ändern, auch in der MaJo-Verwaltung. Ohne gesetztes Passwort ist die Seite für alle offen.
 - Der Turnierplan in Punkt 1 zeigt denselben Blindplan wie der Timer, gerechnet ab dem Moment des Antippens.
 - Der Gong klingt nur, wenn die Seite offen und das Handy nicht stumm ist. Nach dem Laden muss einmal auf die Seite getippt werden.
 - Supabase pausiert kostenlose Projekte nach etwa einer Woche ohne Nutzung. `.github/workflows/supabase-wach.yml` fragt deshalb zweimal täglich kurz an. GitHub schaltet solche Zeitpläne ab, wenn 60 Tage lang nichts am Repository geändert wurde, und schickt vorher eine E-Mail. Dann im Supabase-Dashboard „Resume project“ wählen; die Daten bleiben erhalten.

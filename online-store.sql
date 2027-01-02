@@ -1,3 +1,5 @@
+-- Nur fuer eine neue Datenbank. Danach passwortschutz.sql ausfuehren.
+-- ACHTUNG: Nachtraeglich ausgefuehrt schaltet dieses Skript den Passwortschutz ab, bis passwortschutz.sql erneut laeuft.
 -- Run once in the Supabase SQL Editor.
 create table if not exists public.le_poker_state (
   room_id text primary key,
