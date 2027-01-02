@@ -131,7 +131,7 @@ input,select{color:#fff;background:#383838;border-color:#6e6e6e}select option{co
 .homeTools button{background:linear-gradient(145deg,rgba(52,52,52,.96),rgba(34,34,34,.98));border-color:rgba(196,196,196,.2);box-shadow:0 7px 18px rgba(0,0,0,.16)}.homeTools button:hover,.homeTools button:focus-visible{border-color:#f26a1b;transform:translateY(-1px);box-shadow:0 10px 24px rgba(0,0,0,.24)}
 .cornerCards{opacity:.22!important;filter:saturate(.65) contrast(.9)!important}.chipStacks{opacity:.25!important;filter:saturate(.75) contrast(.93)!important}
 .nextEventHome,.homeLiveTimer{box-shadow:0 9px 24px rgba(0,0,0,.2)}
-.back{position:relative;padding-left:46px!important}.back::before{content:"";position:absolute;left:10px;top:50%;width:28px;height:28px;transform:translateY(-50%);background:url('le-pokerstars-logo.png?v=7.10.1') center/contain no-repeat;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+.back{position:relative;padding-left:46px!important}.back::before{content:"";position:absolute;left:10px;top:50%;width:28px;height:28px;transform:translateY(-50%);background:url('le-pokerstars-logo.png?v=7.11.0') center/contain no-repeat;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
 footer{border-top:1px solid rgba(206,206,206,.13);margin-top:24px;padding-top:16px}.copyright{color:#a0a0a0!important;letter-spacing:.03em}
 @media(max-width:640px){.brandHeader{padding:14px 12px 16px;border-radius:17px}.brandIdentity{gap:12px}.brandLogo{width:92px}.brandCopy strong{font-size:1.38rem}.brandCopy>span{font-size:.86rem}.brandCopy .appVersion{font-size:.7rem;margin-top:4px}.cornerCards{opacity:.13!important}.chipStacks{opacity:.14!important}.scheduleHero{border-radius:15px}.scheduleHeroIcon{font-size:1.35rem}.back{padding-left:42px!important}.back::before{width:24px;height:24px}}
 @media(max-width:390px){.brandLogo{width:78px}.brandIdentity{gap:9px}.brandCopy strong{font-size:1.18rem}.brandCopy>span{font-size:.76rem}.brandCopy .appVersion{font-size:.64rem}}
@@ -210,3 +210,5 @@ body{min-height:100vh}.nextEventHome small{font-weight:500}
 .chipStacks{opacity:.34!important;filter:saturate(.9)!important;width:min(18vw,225px)}@media(max-width:760px){.chipStacks{width:125px;opacity:.22!important}}
 /* Kalendersymbol auf dunklem Feld sichtbar */
 input[type=datetime-local],input[type=date],input[type=time]{color-scheme:dark}
+/* V7.11.0 */
+.planFold{margin:12px 0}.wakeBox button{margin:4px 0 2px}#p5Backup{margin-top:14px}#p5BackupFile{padding:10px}

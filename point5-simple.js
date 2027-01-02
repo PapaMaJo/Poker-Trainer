@@ -78,7 +78,7 @@
     const counts=Object.fromEntries(dates.map(d=>[d,state.votes.filter(v=>v.date===d).length])), max=Math.max(0,...Object.values(counts));
     const hasName=!!name,isAdmin=key==='majo';$('#p5Hint').textContent=hasName?'Tippe bei allen passenden Freitagen auf „Ich kann“. „✓ Dabei“ noch einmal antippen nimmt es zurück.':'Bitte zuerst deinen Namen eingeben.';const admin=$('#p5AdminPanel');if(admin){admin.hidden=!isAdmin;const set=!!fixed&&fixed.date>todayIso();$('#p5NewEvent').hidden=set;$('#p5AdminHint').textContent=set?`Der Termin am ${label(fixed.date)} steht. Ändern oder absagen kannst du ihn direkt hier drunter. Ein neuer Termin ist ab dem Spieltag möglich.`:'Endgültigen Termin aus der Abstimmung festlegen.';}const best=$('#p5Best'),leaders=dates.filter(d=>max>0&&counts[d]===max);if(best){best.hidden=!leaders.length;best.innerHTML=leaders.length?`<b>⭐ ${leaders.length>1?'Beste Termine aktuell':'Bester Termin aktuell'}</b><span>${leaders.map(d=>`${label(d)} · ${counts[d]} ${counts[d]===1?'Stimme':'Stimmen'}`).join('<br>')}</span>`:'';}
     setHtml($('#p5Dates'),[...(openToday()?[todayIso()]:[]),...dates].map(d=>{const today=d===todayIso();const list=state.votes.filter(v=>v.date===d), mine=!!key&&list.some(v=>v.key===key),fav=!today&&max>0&&list.length===max;return `<article class="p5Friday ${mine?'selected':''} ${fav?'favorite':''}"><div class="p5Day"><strong>${today?'Heute · ':''}${label(d).replace(/\.\d{4}$/,'.')}</strong>${today?'<b class="p5Favorite">🎲 Heute ist Pokerabend</b>':''}<small>${fav?'<b class="p5Favorite">⭐ Bester Termin</b> · ':''}${list.length} ${list.length===1?'Stimme':'Stimmen'}</small></div><button type="button" data-p5-vote="${d}" aria-pressed="${mine}" aria-label="${label(d)}: ${mine?'eingetragen, zum Entfernen tippen':'Ich kann'}" ${!hasName?'disabled':''}>${mine?'✓ Dabei':'Ich kann'}</button>${list.length?`<div class="p5Names">${list.map(v=>`<span>${esc(v.name)}</span>`).join('')}</div>`:''}</article>`}).join(''));
-    const sel=$('#p5Date'); const cur=sel.value; setHtml(sel,dates.map(d=>`<option value="${d}">${label(d)} · ${state.votes.filter(v=>v.date===d).length} Stimmen</option>`).join('')); if(cur&&dates.includes(cur))sel.value=cur;
+    const sel=$('#p5Date'); const cur=sel.value; setHtml(sel,dates.map(d=>`<option value="${d}">${label(d)} · ${counts[d]} ${counts[d]===1?'Stimme':'Stimmen'}</option>`).join('')); if(cur&&dates.includes(cur))sel.value=cur;
     renderEvents(force); updateHome(); window.renderRosterImport?.();
   }
   // Keeps half-typed results: no redraw while a field is in use, and unsaved input survives every redraw.
@@ -115,6 +115,54 @@
     const places=names.filter(Boolean),lines=['♠ LE Pokerstars',event?`🏆 Ergebnis vom Pokerabend ${event.title}`:'🏆 Ergebnis vom Pokerabend',`📅 ${label(event?event.date:todayIso())}`,'',...places.map((n,i)=>`${['🥇','🥈','🥉'][i]||`${i+1}.`} ${n}`),'',`Glückwunsch, ${places[0]}! 🎉`,`🔗 ${location.origin+location.pathname}`];
     window.open(`https://wa.me/?text=${encodeURIComponent(lines.join('\n'))}`,'_blank','noopener');
   }
+  // ----- V7.11.0 backup -----
+  const BACKUP_KIND='LE Pokerstars Sicherung', BACKUP_KEY='lePokerstarsBackupV7110', UNDO_KEY='lePokerstarsUndoV7110';
+  const stored = k => { try { return JSON.parse(localStorage.getItem(k)||'null'); } catch(e) { return null; } };
+  const store = (k,v) => { try { v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v)); return true; } catch(e) { return false; } };
+  const say = t => { $('#p5BackupMsg').textContent=t; };
+  function showBackup(){const at=stored(BACKUP_KEY);$('#p5BackupLast').textContent=at?`Letzte Sicherung auf diesem Gerät: ${new Date(at).toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'})}`:'Auf diesem Gerät wurde noch nie gesichert.';$('#p5BackupUndo').hidden=!stored(UNDO_KEY);}
+  // Always reads the newest online data first, so a backup never contains an outdated state.
+  async function snapshot(){if(connected()){await queue;const q=await req(`${roomQuery()}&select=votes,events,timer`);if(!q.length)throw new Error('Gemeinsamer Raum nicht gefunden');return{votes:list(q[0].votes),events:list(q[0].events),chips:q[0].timer?.chips||null};}return{votes:state.votes,events:state.events,chips:window.LE_POKER_CASE?.get()||null};}
+  async function saveBackup(){
+    say('Sicherung wird erstellt …');
+    try{
+      const d=new Date(),data={art:BACKUP_KIND,fassung:1,gespeichert:d.toISOString(),...await snapshot()},name=`LE-Pokerstars-Sicherung-${iso(d)}.json`,file=new File([JSON.stringify(data,null,1)],name,{type:'application/json'});
+      readBackup(JSON.stringify(data)); // A backup that could not be restored would be worthless.
+      let shared=false;
+      // Phones: the share sheet offers "In Dateien sichern"; computers get a normal download.
+      if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]});shared=true;}catch(e){if(e.name==='AbortError'){say('Abgebrochen, es wurde nichts gesichert.');return;}}}
+      if(!shared){const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);}
+      store(BACKUP_KEY,d.toISOString());showBackup();say(`${shared?'Sicherung weitergegeben':'Sicherung heruntergeladen'}: ${countText(data)}.`);
+    }catch(e){say('Sicherung fehlgeschlagen: '+e.message);}
+  }
+  const countText = s => {const done=s.events.filter(e=>e.status==='finished').length,open=s.events.length-done;return `${done} ${done===1?'Ergebnis':'Ergebnisse'}, ${open} ${open===1?'offener Termin':'offene Termine'}, ${s.votes.length} ${s.votes.length===1?'Stimme':'Stimmen'}`;};
+  // Only known fields with plausible values are taken over from a file.
+  function readBackup(raw){
+    let d;try{d=JSON.parse(raw);}catch(e){throw new Error('Das ist keine lesbare Sicherungsdatei.');}
+    if(d?.art!==BACKUP_KIND||d.fassung!==1||!Array.isArray(d.votes)||!Array.isArray(d.events))throw new Error('Das ist keine Sicherung vom Pokerabend Manager.');
+    const bad=()=>{throw new Error('Die Sicherung ist beschädigt. Es wurde nichts geändert.');};
+    const text=v=>v===undefined||v===null?'':typeof v==='string'&&v.length<=80?v:bad(), day=v=>/^\d{4}-\d{2}-\d{2}$/.test(v)&&!Number.isNaN(Date.parse(v))?v:bad(), num=(v,min)=>Math.max(min,Math.min(15,Math.floor(+v)||min));
+    if(d.votes.length>2000||d.events.length>2000)bad();
+    const votes=new Map(), ids=new Set();
+    d.votes.forEach(v=>{const name=text(v?.name).trim(),date=day(v?.date),key=name.toLocaleLowerCase('de-DE');if(!name)bad();if(date>=todayIso())votes.set(date+key,{date,name,key});});
+    const events=d.events.map(e=>{let id=String(e?.id??'');if(!e||!['planning','table','finished'].includes(e.status))bad();if(!/^[\w-]{1,40}$/.test(id)||ids.has(id))id=`s${Date.now().toString(36)}${ids.size}`;ids.add(id);return{id,date:day(e.date),time:/^\d{2}:\d{2}$/.test(e.time)?e.time:'17:00',title:text(e.title),capacity:num(e.capacity||8,1),status:e.status,names:list(e.names).map(text).filter(Boolean),first:text(e.first),second:text(e.second),third:text(e.third),tableSeats:num(e.tableSeats||0,0)};});
+    const chips=d.chips??null;if(window.LE_POKER_CASE&&!window.LE_POKER_CASE.valid(chips))bad();
+    return{votes:[...votes.values()],events,chips,at:d.gespeichert};
+  }
+  async function replaceAll(s){const msg=await change(x=>{x.votes=s.votes;x.events=s.events;});if(msg)return msg;const ok=!window.LE_POKER_CASE||await window.LE_POKER_CASE.set(s.chips);return ok?'':'chips';}
+  async function restore(s,question,done,undo){
+    if(!isAdmin())return;
+    try{
+      const now=await snapshot();
+      if(!confirm(question(now)))return say('Abgebrochen, es wurde nichts geändert.');
+      if(undo&&!store(UNDO_KEY,now))return say('Dieses Gerät kann den jetzigen Stand nicht zwischenspeichern. Es wurde nichts geändert.');
+      const r=await replaceAll(s);
+      if(r&&r!=='chips'){if(undo)store(UNDO_KEY,null);say(r);}
+      else{if(!undo)store(UNDO_KEY,null);say(done+(r?' Nur der Chipbestand blieb, wie er war: Das geht erst nach dem Ende des Timers.':''));}
+    }catch(e){say('Nicht möglich: '+e.message);}finally{showBackup();}
+  }
+  async function pickBackup(){const input=$('#p5BackupFile'),file=input.files[0];if(!file)return;try{if(file.size>3e6)throw new Error('Die Datei ist zu groß für eine Sicherung.');const s=readBackup(await file.text()),at=new Date(s.at);await restore(s,now=>`Sicherung${Number.isNaN(+at)?'':` vom ${at.toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'})}`} zurückholen?\n\nIn der Datei: ${countText(s)}\nJetzt online: ${countText(now)}\n\nDer jetzige Stand wird bei allen Geräten ersetzt.`,'Sicherung zurückgeholt.',true);}catch(e){say(e.message);}finally{input.value='';}}
+  function bindBackup(){$('#p5BackupSave').addEventListener('click',saveBackup);$('#p5BackupFile').addEventListener('change',pickBackup);$('#p5BackupUndo').addEventListener('click',()=>{const u=stored(UNDO_KEY);if(u)restore(u,now=>`Den Stand von vor dem Zurückholen wiederherstellen?\n\nDavor: ${countText(u)}\nJetzt online: ${countText(now)}`,'Der vorherige Stand ist wieder da.',false);});showBackup();}
   const eventUpToToday = () => state.events.filter(x=>x.status!=='finished'&&x.date<=todayIso()).sort((a,b)=>b.date.localeCompare(a.date))[0];
   // Interface for app.js: confirmed names of the next event, and the podium from the player list.
   window.LE_POKER_PLANNING={
@@ -129,6 +177,6 @@
       box.open=true;setTimeout(()=>box.scrollIntoView({behavior:'smooth',block:'center'}),350);
     }
   };
-  function init(){if(!$('#p5Dates'))return;try{$('#p5Name').value=localStorage.getItem(NAME_KEY)||''}catch(e){}render();bind();load();setInterval(load,10000);}
+  function init(){if(!$('#p5Dates'))return;try{$('#p5Name').value=localStorage.getItem(NAME_KEY)||''}catch(e){}render();bind();bindBackup();load();setInterval(load,10000);}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();

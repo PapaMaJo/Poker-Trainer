@@ -1,12 +1,12 @@
 # LE Pokerstars | Pokerabend Manager
 
-Version 7.10.1 · private Webseite für Pokerabende (HTML, CSS, JavaScript auf GitHub Pages, Supabase als gemeinsamer Onlinespeicher).
+Version 7.11.0 · private Webseite für Pokerabende (HTML, CSS, JavaScript auf GitHub Pages, Supabase als gemeinsamer Onlinespeicher).
 
 ## Bereiche
 
-- **Pokerabend-Planung:** acht kommende Freitage und am Spieltag der heutige Abend, Abstimmung, Terminstatus, Teilnehmer, Ergebnisse, Status und Siegermeldung über WhatsApp, Turnierbericht.
+- **Pokerabend-Planung:** acht kommende Freitage und am Spieltag der heutige Abend, Abstimmung, Terminstatus, Teilnehmer, Ergebnisse, Status und Siegermeldung über WhatsApp, Turnierbericht, Sicherung der Daten als Datei (Bereich „MaJo-Verwaltung“).
 - **1. Stackgrößen-Rechner:** zentrale Spielerzahl (2 bis 15), Rebuys, Startstacks, Blindplan, Preisgeld, gemeinsame Spielerliste, Dealer-Auslosung mit Namen, Bestand des Chipkoffers.
-- **2. Gemeinsamer Blind-Timer:** Start, Pause, Raucher- und Pullerpause, geplante Pausen, Levelwechsel, Verlängerung und Live-Turnierstatus für alle Geräte.
+- **2. Gemeinsamer Blind-Timer:** Start, Pause, Raucher- und Pullerpause, geplante Pausen, Levelwechsel, Verlängerung, Gong und Live-Turnierstatus für alle Geräte.
 - **3. Hilfen & Tipps:** Fachbegriffe, Tipps für Anfänger, Handwertungen, Tisch-Slang.
 - **4. Pokertrainer:** Hand prüfen, Üben, Starthände, Rechner (Push/Fold, Blinds, SPR, ICM), gespeicherte Hände mit Replayer.
 
@@ -31,7 +31,7 @@ Ziel sind rund 24 Millionen Chips im Spiel, also etwa 24 Big Blinds im höchsten
 
 1. Dateien aus dem Paket ins GitHub-Repository hochladen und vorhandene ersetzen.
 2. Die vorhandene `online-config.js` **nicht** ersetzen oder löschen. Sie fehlt im Paket absichtlich.
-3. Seite auf allen Geräten neu laden und prüfen, ob „Version 7.10.1“ angezeigt wird.
+3. Seite auf allen Geräten neu laden und prüfen, ob „Version 7.11.0“ angezeigt wird.
 
 ## Neu einrichten
 
@@ -44,7 +44,8 @@ Ziel sind rund 24 Millionen Chips im Spiel, also etwa 24 Big Blinds im höchsten
 - Trainer-PIN und der Name „MaJo“ sind nur einfache Sichtsperren, kein echter Zugriffsschutz.
 - Die Regeln in `online-store.sql` erlauben jedem mit dem öffentlichen Schlüssel Lesen und Ändern.
 - Der Turnierplan in Punkt 1 zeigt denselben Blindplan wie der Timer, gerechnet ab dem Moment des Antippens.
-- Supabase pausiert kostenlose Projekte nach etwa einer Woche ohne Nutzung. Dann im Supabase-Dashboard „Resume project“ wählen; die Daten bleiben erhalten.
+- Der Gong klingt nur, wenn die Seite offen und das Handy nicht stumm ist. Nach dem Laden muss einmal auf die Seite getippt werden.
+- Supabase pausiert kostenlose Projekte nach etwa einer Woche ohne Nutzung. `.github/workflows/supabase-wach.yml` fragt deshalb zweimal täglich kurz an. GitHub schaltet solche Zeitpläne ab, wenn 60 Tage lang nichts am Repository geändert wurde, und schickt vorher eine E-Mail. Dann im Supabase-Dashboard „Resume project“ wählen; die Daten bleiben erhalten.
 - Die Trainerempfehlungen sind vereinfachte Lernhilfen. Alle Teile des Trainers benutzen dieselben Tabellen aus `ranges.json`.
 
 Änderungen stehen in `LE-Pokerstars-V7-Versionshistorie.txt`.

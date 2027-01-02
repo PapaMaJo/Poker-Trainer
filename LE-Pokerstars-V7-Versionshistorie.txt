@@ -281,3 +281,11 @@ Version 7.10.1
 - Das Kalendersymbol neben der Endzeit ist jetzt hell und damit gut sichtbar.
 - Hinweis bei leerer Spielerliste korrigiert: Die Spielerzahl steht unten, nicht oben.
 Kein neues SQL-Skript nötig.
+
+Version 7.11.0
+- Sicherung: In der MaJo-Verwaltung lassen sich Stimmen, Termine, Ergebnisse und Chipbestand als Datei speichern und wieder zurückholen. Das Zurückholen kann rückgängig gemacht werden.
+- Gong im Blind-Timer: zwei Schläge bei einem neuen Level, ein Schlag zu Beginn einer Pause. Eingeschaltet ist er von selbst nur auf dem Gerät, das den Timer startet; jedes Gerät hat einen eigenen Schalter.
+- Turnierplan kürzer: Chipkoffer und Erklärung zum Chipwechsel sind eingeklappt, der Blindplan folgt direkt auf den Startstack.
+- „1 Stimme“ statt „1 Stimmen“, Zahlen mit Komma und Tausenderpunkt (1.500 BB statt 1500.0 BB).
+- Supabase-Wecker als GitHub-Zeitplan, nicht mehr benutzte Datei poker-background.png entfernt.
+Kein neues SQL-Skript nötig.
