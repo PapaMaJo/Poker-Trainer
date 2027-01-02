@@ -247,3 +247,10 @@ Echter Bestand des Chipkoffers:
 - Neues Feld „Chipkoffer“ in Punkt 1: MaJo kann den Bestand für alle Geräte ändern oder auf die gezählten Werte zurücksetzen. Während eines laufenden Timers ist er gesperrt.
 - Startstacks, Reserve, Rebuys und Chipwechsel rechnen mit diesem Bestand.
 Kein neues SQL-Skript nötig.
+
+Version 7.9.1
+Sinnvolle Startstacks statt fester Prozentanteile:
+- Der Startstack richtet sich nach der Spielerzahl und dem Ziel, gegen Ende der geplanten Zeit fertig zu werden (rund 24 Big Blinds im höchsten Level). Er ist immer eine runde Zahl, bei 8 Spielern 3.000.000 mit 47 Stücken.
+- Wenig Kleingeld, mindestens 20 % jeder Farbe bleiben im Koffer. Mit und ohne Rebuy ist der Startstack gleich.
+- Der Turnierplan erklärt, wie viele Chips im Spiel sind.
+Kein neues SQL-Skript nötig.

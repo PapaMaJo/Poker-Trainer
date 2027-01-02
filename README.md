@@ -1,6 +1,6 @@
 # LE Pokerstars | Pokerabend Manager
 
-Version 7.9.0 · private Webseite für Pokerabende (HTML, CSS, JavaScript auf GitHub Pages, Supabase als gemeinsamer Onlinespeicher).
+Version 7.9.1 · private Webseite für Pokerabende (HTML, CSS, JavaScript auf GitHub Pages, Supabase als gemeinsamer Onlinespeicher).
 
 ## Bereiche
 
@@ -19,6 +19,10 @@ Version 7.9.0 · private Webseite für Pokerabende (HTML, CSS, JavaScript auf Gi
 
 Jede Online-Änderung wird auf den neuesten Stand angewendet und nur gespeichert, wenn inzwischen niemand anders gespeichert hat (Vergleich über `updated_at`). Sonst wird sie automatisch wiederholt.
 
+## Wie entsteht der Startstack?
+
+Ziel sind rund 24 Millionen Chips im Spiel, also etwa 24 Big Blinds im höchsten Level (500.000 / 1.000.000). Geteilt durch die Spielerzahl ergibt das einen runden Startstack (höchstens 5 Millionen). Die Stückelung bleibt möglichst nah an 10 × 1.000, 8 × 5.000, 5 × 10.000, 8 × 25.000, 12 × 100.000, 2 × 250.000 und 2 × 500.000. Höchstens 80 % jeder Farbe werden ausgegeben. Rebuys bekommen denselben Stack.
+
 ## Dateien
 
 `index.html`, `style.css`, `app.js` (Rechner, Timer, Live-Status, Trainer), `point5-simple.js` (Pokerabend-Planung), `ranges.json`, `version.json` (Versionsnummer für die automatische Aktualisierung; muss zu `APP_VERSION` in `app.js` passen), `online-config.js` (Zugang), `online-store.sql` (Tabelle), drei PNG-Grafiken.
@@ -27,7 +31,7 @@ Jede Online-Änderung wird auf den neuesten Stand angewendet und nur gespeichert
 
 1. Dateien aus dem Paket ins GitHub-Repository hochladen und vorhandene ersetzen.
 2. Die vorhandene `online-config.js` **nicht** ersetzen oder löschen. Sie fehlt im Paket absichtlich.
-3. Seite auf allen Geräten neu laden und prüfen, ob „Version 7.9.0“ angezeigt wird.
+3. Seite auf allen Geräten neu laden und prüfen, ob „Version 7.9.1“ angezeigt wird.
 
 ## Neu einrichten
 
