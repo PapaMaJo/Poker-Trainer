@@ -1,0 +1,41 @@
+# Haelt die Supabase-Datenbank wach, auch wenn tagelang niemand die Webseite oeffnet.
+# Liest zweimal am Tag nur die Aenderungszeit, veraendert nichts.
+# Schlaegt der Lauf fehl, ist die Datenbank nicht erreichbar oder pausiert.
+name: Supabase wachhalten
+
+on:
+  schedule:
+    - cron: '17 5,16 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  wachhalten:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Datenbank kurz abfragen
+        run: |
+          cat > "$RUNNER_TEMP/wach.mjs" <<'SKRIPT'
+          import { readFileSync } from 'node:fs';
+          const text = readFileSync('online-config.js', 'utf8').replace(/^\s*\/\/.*$/gm, '');
+          const wert = name => text.match(new RegExp(name + `\\s*:\\s*['"]([^'"]+)['"]`))?.[1] ?? '';
+          const url = wert('supabaseUrl').replace(/\/$/, ''), key = wert('supabaseKey'), raum = wert('roomId');
+          if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url) || !key || !raum) throw new Error('online-config.js ist nicht eingerichtet.');
+          const pause = ms => new Promise(r => setTimeout(r, ms));
+          let gut = 0;
+          for (let i = 1; i <= 6 && gut < 3; i++) {
+            try {
+              const r = await fetch(`${url}/rest/v1/le_poker_state?room_id=eq.${encodeURIComponent(raum)}&select=updated_at`, { headers: { apikey: key, Authorization: `Bearer ${key}` }, signal: AbortSignal.timeout(20000) });
+              if (!r.ok) throw new Error(`Antwort ${r.status}`);
+              await r.json(); gut++;
+            } catch (e) { console.log(`Versuch ${i}: ${e.message}`); }
+            await pause(gut ? 2000 : 10000);
+          }
+          if (!gut) { console.error('Datenbank nicht erreichbar. Im Supabase-Dashboard nachsehen, ob das Projekt pausiert ist (Resume project).'); process.exit(1); }
+          console.log(`Datenbank ist wach (${gut} Abfragen erfolgreich).`);
+          SKRIPT
+          node "$RUNNER_TEMP/wach.mjs"
