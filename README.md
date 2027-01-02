@@ -1,6 +1,6 @@
 # LE Pokerstars | Pokerabend Manager
 
-Version 7.12.0 · private Webseite für Pokerabende (HTML, CSS, JavaScript auf GitHub Pages, Supabase als gemeinsamer Onlinespeicher).
+Version 7.13.0 · private Webseite für Pokerabende (HTML, CSS, JavaScript auf GitHub Pages, Supabase als gemeinsamer Onlinespeicher).
 
 ## Bereiche
 
@@ -25,25 +25,24 @@ Ziel sind rund 24 Millionen Chips im Spiel, also etwa 24 Big Blinds im höchsten
 
 ## Dateien
 
-`index.html`, `style.css`, `app.js` (Rechner, Timer, Live-Status, Trainer), `point5-simple.js` (Pokerabend-Planung), `ranges.json`, `version.json` (Versionsnummer für die automatische Aktualisierung; muss zu `APP_VERSION` in `app.js` passen), `zugang.js` (Abfrage des Gruppenpassworts), `online-config.js` (Zugang), `online-store.sql` (Tabelle), `passwortschutz.sql` (Passwortprüfung in der Datenbank), drei PNG-Grafiken. `le-pokerstars-logo-ALT.png` ist das frühere Logo als Reserve und wird nicht benutzt.
+`index.html`, `style.css`, `app.js` (Rechner, Timer, Live-Status, Trainer), `point5-simple.js` (Pokerabend-Planung), `ranges.json`, `version.json` (Versionsnummer für die automatische Aktualisierung; muss zu `APP_VERSION` in `app.js` passen), `zugang.js` (Abfrage des Gruppenpassworts), `online-config.js` (Zugang), `online-store.sql` (Tabelle), `passwortschutz.sql` und `passwort-geraete.sql` (Passwortprüfung in der Datenbank), drei PNG-Grafiken. `le-pokerstars-logo-ALT.png` ist das frühere Logo als Reserve und wird nicht benutzt.
 
 ## Aktualisieren
 
 1. Dateien aus dem Paket ins GitHub-Repository hochladen und vorhandene ersetzen.
 2. Die vorhandene `online-config.js` **nicht** ersetzen oder löschen. Sie fehlt im Paket absichtlich.
-3. Seite auf allen Geräten neu laden und prüfen, ob „Version 7.12.0“ angezeigt wird.
+3. Seite auf allen Geräten neu laden und prüfen, ob „Version 7.13.0“ angezeigt wird.
 
 ## Neu einrichten
 
-1. `online-store.sql` und danach `passwortschutz.sql` einmal im Supabase SQL Editor ausführen.
+1. `online-store.sql` danach `passwortschutz.sql` und `passwort-geraete.sql` einmal im Supabase SQL Editor ausführen.
 2. `online-config.BEISPIEL.js` als `online-config.js` kopieren und Projekt-URL, Publishable/Anon-Key und Raum-ID eintragen. Niemals den `service_role`-Schlüssel verwenden.
 
 ## Gruppenpasswort
 
-Geprüft wird in der Datenbank, nicht nur auf der Seite. Im Supabase SQL Editor:
+Geprüft wird in der Datenbank, nicht nur auf der Seite. Setzen, ändern und ausschalten geht in der Planung als MaJo über „🔑 Gruppenpasswort festlegen“, aber nur auf einem Gerät, das mit einem Einrichtungslink angemeldet wurde.
 
-- Setzen oder ändern: `select private.poker_passwort('HIER DEIN PASSWORT');` (mindestens 10 Zeichen). Danach muss es jedes Gerät einmal neu eingeben.
-- Ausschalten: `select private.poker_passwort(null);`
+Neuer Einrichtungslink (48 Stunden gültig): im Supabase SQL Editor `select '#einrichten=' || private.poker_einrichtung();` ausführen und das Ergebnis an die Webadresse anhängen.
 
 Das Passwort niemals in dieses öffentliche Repository schreiben.
 
