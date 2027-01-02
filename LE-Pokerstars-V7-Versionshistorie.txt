@@ -240,3 +240,10 @@ Gründliche Durchsicht:
 - Chipwechsel aus den Blinds berechnet: 1.000er sind ab 5.000/10.000 überflüssig, 5.000er und 10.000er ab 25.000/50.000, 25.000er und 100.000er ab 250.000/500.000. Getauscht wird möglichst in einer Pause. Der Wechselplan steht jetzt auch im Blind-Timer, mit Hinweis im passenden Moment.
 - Zu zweit geht das Preisgeld komplett an den Sieger. Spitznamen sortiert.
 Kein neues SQL-Skript nötig.
+
+Version 7.9.0
+Echter Bestand des Chipkoffers:
+- Nach Fotos gezählt: 1.000 x 250, 5.000 x 99, 10.000 x 98, 25.000 x 150, 100.000 x 125, 250.000 x 40, 500.000 x 35, 1.000.000 x 22. Hellgraue Chips und die lila Plaque werden nicht verwendet.
+- Neues Feld „Chipkoffer“ in Punkt 1: MaJo kann den Bestand für alle Geräte ändern oder auf die gezählten Werte zurücksetzen. Während eines laufenden Timers ist er gesperrt.
+- Startstacks, Reserve, Rebuys und Chipwechsel rechnen mit diesem Bestand.
+Kein neues SQL-Skript nötig.

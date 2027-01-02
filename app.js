@@ -28,7 +28,11 @@ function analyse(){const st=boardState();$('#cardError').textContent=st.error||'
 async function start(){try{db=await fetch('ranges.json').then(r=>r.json())}catch(e){alert('ranges.json konnte nicht geladen werden.')}renderRangeMatrix();fillCards();fillPlayers();$('#players').addEventListener('change',refreshSeats);$('#dealer').addEventListener('change',updatePosition);$('#heroSeat').addEventListener('change',updatePosition);$('#analyse').addEventListener('click',analyse)}start();
 
 // V3 navigation and tournament planner
-const CHIP_CASE=[{v:1000,n:200},{v:5000,n:100},{v:10000,n:100},{v:25000,n:100},{v:100000,n:100},{v:250000,n:30},{v:500000,n:20},{v:1000000,n:10}];
+// Chip case as counted from MaJo's photos on 2 January 2027. MaJo can change it in the app; the change is shared online.
+const DEFAULT_CASE=[{v:1000,n:250},{v:5000,n:99},{v:10000,n:98},{v:25000,n:150},{v:100000,n:125},{v:250000,n:40},{v:500000,n:35},{v:1000000,n:22}];
+let CHIP_CASE=DEFAULT_CASE;
+function readCase(chips){return DEFAULT_CASE.map(c=>{const n=Number(chips?.[c.v]);return{v:c.v,n:chips&&Number.isInteger(n)&&n>=0&&n<=2000?n:c.n}})}
+function caseKey(){return CHIP_CASE.map(c=>c.n).join(',')}
 function showPage(id){document.body.dataset.page=id||'home';$('#home').hidden=!!id;document.querySelectorAll('.page').forEach(p=>p.hidden=p.id!==id);window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));document.querySelectorAll('.back').forEach(b=>b.addEventListener('click',()=>showPage('')));
 $('#pRebuy').addEventListener('change',()=>{const yes=$('#pRebuy').value==='yes';$('#rebuyCountWrap').hidden=!yes;if(!yes)$('#pRebuys').value=0;});
@@ -46,10 +50,11 @@ const BLINDS=[[1000,2000],[2000,4000],[3000,6000],[5000,10000],[10000,20000],[15
 // ----- When can a chip value leave the table? -----
 // From the first level on at which every remaining blind can be paid with larger chips alone.
 function payable(amount,values){const ok=new Set([0]);for(let n=1000;n<=amount;n+=1000)if(values.some(v=>ok.has(n-v)))ok.add(n);return ok.has(amount)}
-const SWAP_LEVELS=(()=>{const top=BLINDS.findIndex(b=>b[1]===1000000),out={};CHIP_CASE.forEach((c,k)=>{const larger=CHIP_CASE.slice(k+1).map(x=>x.v);if(!larger.length)return;let due=null;for(let i=top;i>=0&&BLINDS[i].every(n=>payable(n,larger));i--)due=i;if(due!==null&&due<top)(out[due]??=[]).push(c.v)});return out})();
+let swapCache={};
+function swapLevels(){const key=CHIP_CASE.map(c=>+!!c.n).join('');if(swapCache[key])return swapCache[key];const top=BLINDS.findIndex(b=>b[1]===1000000),out={},have=CHIP_CASE.filter(c=>c.n);have.forEach((c,k)=>{const larger=have.slice(k+1).map(x=>x.v);if(!larger.length)return;let due=null;for(let i=top;i>=0&&BLINDS[i].every(n=>payable(n,larger));i--)due=i;if(due!==null&&due<top)(out[due]??=[]).push(c.v)});return swapCache[key]=out}
 // Swaps happen in a break if one is right before the level or at most two levels later, otherwise when the level starts.
 // If the larger chips in the case cannot cover all chips in play, only as many as possible are swapped.
-function chipSwaps(segments,totalChips){const out={};for(const [key,values] of Object.entries(SWAP_LEVELS)){const due=+key;if(!segments.some(x=>x.idx>=due)||segments[0].idx>due)continue;const at=[due-1,due,due+1].find(i=>segments.some(x=>x.brk&&x.idx===i)),names=v=>v.map(x=>`${formatNum(x)}er (${CHIP_LOOK[x][1]})`).join(' und ');const fits=v=>CHIP_CASE.filter(c=>c.v>v).reduce((sum,c)=>sum+c.v*c.n,0)>=totalChips,all=values.filter(fits),some=values.filter(v=>!fits(v));out[at!==undefined?`P${at}`:`L${due}`]=[all.length?`${names(all)} raus`:'',some.length?`${names(some)} so viele wie möglich (größere Chips reichen nicht für alle)`:''].filter(Boolean).join('; ')}return out}
+function chipSwaps(segments,totalChips){const out={};for(const [key,values] of Object.entries(swapLevels())){const due=+key;if(!segments.some(x=>x.idx>=due)||segments[0].idx>due)continue;const at=[due-1,due,due+1].find(i=>segments.some(x=>x.brk&&x.idx===i)),names=v=>v.map(x=>`${formatNum(x)}er (${CHIP_LOOK[x][1]})`).join(' und ');const fits=v=>CHIP_CASE.filter(c=>c.v>v).reduce((sum,c)=>sum+c.v*c.n,0)>=totalChips,all=values.filter(fits),some=values.filter(v=>!fits(v));out[at!==undefined?`P${at}`:`L${due}`]=[all.length?`${names(all)} raus`:'',some.length?`${names(some)} so viele wie möglich (größere Chips reichen nicht für alle)`:''].filter(Boolean).join('; ')}return out}
 // The game starts whenever dinner is over, so the plan always counts from now to the planned end (default 23:00).
 // Colours of the real chip case: round chips up to 100,000, rectangular plaques above.
 const CHIP_LOOK={1000:['yellow','gelb'],5000:['grey','grau'],10000:['orange','orange'],25000:['black','schwarz'],100000:['pink','pink'],250000:['plaque green','Plaque grün'],500000:['plaque blue','Plaque hellblau'],1000000:['plaque red','Plaque rot']};
@@ -111,25 +116,37 @@ function settleTimer(s){if(s?.status!=='paused'||!s.resumeAt||serverNow()<s.resu
 function resumedTimer(s,at){const d=at-(s.pausedAt||at),v={...s,status:'running',start:s.start+d,end:s.end+d};delete v.pausedAt;delete v.resumeAt;delete v.breakKind;return v}
 function activeState(){const s=settleTimer(loadTimer());return timerIsActive(s)?s:null}
 async function timerRow(){const q=`${TIMER_TABLE}?room_id=eq.${encodeURIComponent(TIMER_CFG.roomId)}&select=room_id,timer,updated_at`;let rows=await timerRequest(q);if(!rows?.length){await timerRequest(TIMER_TABLE,{method:'POST',headers:{Prefer:'resolution=ignore-duplicates,return=representation'},body:JSON.stringify({room_id:TIMER_CFG.roomId,votes:[],events:[],timer:{}})});rows=await timerRequest(q)}if(!rows?.length)throw new Error('Gemeinsamer Raum nicht gefunden');return rows[0]}
-// The online field "timer" holds the running timer (if any) plus "table": player list with eliminations and the dealer draw.
-function splitShared(raw){const {table,...timer}=raw||{};const t=timer.status?settleTimer(timer):null;return{timer:t,table:freshTable(table,t)}}
-function localShared(){return splitShared({...(loadTimer()||{}),table:sharedTable})}
-function joinShared(d){return{...(d.timer||{}),...(d.table.players.length||d.table.dealer?{table:d.table}:{})}}
-function setShared(raw){const {table,...timer}=raw||{};sharedTimerState=timer.status?timer:null;sharedTable=table||null;saveLocalTimer(sharedTimerState);try{sharedTable?localStorage.setItem(TABLE_KEY,JSON.stringify(sharedTable)):localStorage.removeItem(TABLE_KEY)}catch(e){}renderSharedTimer();renderTable()}
+// The online field "timer" holds the running timer (if any) plus "table" (player list, eliminations, dealer draw) and "chips" (changed chip case).
+function splitShared(raw){const {table,chips=null,...timer}=raw||{};const t=timer.status?settleTimer(timer):null;return{timer:t,table:freshTable(table,t),chips}}
+function localShared(){return splitShared({...(loadTimer()||{}),table:sharedTable,chips:sharedChips})}
+function joinShared(d){return{...(d.timer||{}),...(d.table.players.length||d.table.dealer?{table:d.table}:{}),...(d.chips?{chips:d.chips}:{})}}
+function setShared(raw){const {table,chips=null,...timer}=raw||{};useChips(chips);sharedTimerState=timer.status?timer:null;sharedTable=table||null;saveLocalTimer(sharedTimerState);try{sharedTable?localStorage.setItem(TABLE_KEY,JSON.stringify(sharedTable)):localStorage.removeItem(TABLE_KEY)}catch(e){}renderSharedTimer();renderTable()}
 async function pullSharedTimer(show=false){if(!timerConfigured()){sharedTimerState=loadTimer();renderSharedTimer();renderTable();return}if(timerWrites)return;const seq=timerSeq;try{const row=await timerRow();if(seq===timerSeq)setShared(row.timer)}catch(e){if(show)$('#timerMessage').textContent='Online-Timer konnte nicht geladen werden: '+e.message}}
 // Every change is applied to the newest online state and only saved if nobody else saved in between (otherwise: retry).
+// Parts a change does not mention stay as they are.
+function applyChange(change,d){const v=change(d);return v===undefined?undefined:{...d,...v}}
 // change({timer,table}) returns the new content, or undefined if the action no longer applies.
 async function changeShared(change,msg='',target='#timerMessage'){const say=t=>{$(target).textContent=t};
- if(!timerConfigured()){const v=change(localShared());if(v===undefined)return false;setShared(joinShared(v));if(msg)say(msg);return true}
- timerWrites++;timerSeq++;try{for(let i=0;i<8;i++){const row=await timerRow(),v=change(splitShared(row.timer));if(v===undefined){setShared(row.timer);say('Der gemeinsame Stand hat sich inzwischen geändert. Bitte noch einmal prüfen.');return false}
+ if(!timerConfigured()){const v=applyChange(change,localShared());if(v===undefined)return false;setShared(joinShared(v));if(msg)say(msg);return true}
+ timerWrites++;timerSeq++;try{for(let i=0;i<8;i++){const row=await timerRow(),v=applyChange(change,splitShared(row.timer));if(v===undefined){setShared(row.timer);say('Der gemeinsame Stand hat sich inzwischen geändert. Bitte noch einmal prüfen.');return false}
   const next=joinShared(v),done=await timerRequest(`${TIMER_TABLE}?room_id=eq.${encodeURIComponent(TIMER_CFG.roomId)}&updated_at=eq.${encodeURIComponent(row.updated_at)}`,{method:'PATCH',body:JSON.stringify({timer:next,updated_at:new Date().toISOString()})});if(done?.length){setShared(next);if(msg)say(msg);return true}await new Promise(r=>setTimeout(r,60+Math.random()*200))}throw new Error('Zu viele gleichzeitige Änderungen')}
- catch(e){const v=change(localShared());if(v!==undefined)setShared(joinShared(v));say('Online-Speichern fehlgeschlagen, die Änderung gilt nur auf diesem Gerät: '+e.message);return false}finally{timerWrites--;timerSeq++}}
+ catch(e){const v=applyChange(change,localShared());if(v!==undefined)setShared(joinShared(v));say('Online-Speichern fehlgeschlagen, die Änderung gilt nur auf diesem Gerät: '+e.message);return false}finally{timerWrites--;timerSeq++}}
 // Timer only: change(state) returns the new state, null to end the timer, or undefined.
 function changeSharedTimer(change,msg=''){return changeShared(d=>{const v=change(d.timer);return v===undefined?undefined:{timer:v,table:d.table}},msg)}
 // Player list only: a running timer takes over the number of players and eliminations in the same step.
 function changeTable(change,msg='',target='#rosterMessage'){return changeShared(d=>{const t=change(d.table);if(t===undefined)return undefined;const table={...t,at:serverNow()};return{table,timer:d.timer&&rosterOn(table)?{...d.timer,players:table.players.length,remaining:alivePlayers(table).length,expectedRebuys:Math.min(table.players.length,+d.timer.expectedRebuys||0)}:d.timer}},msg,target)}
 // ----- V7.5.0 player list -----
 const TABLE_KEY='lePokerstarsTableV750',TABLE_MAX_AGE=3*86400000;let sharedTable=jsonLoad(TABLE_KEY,null),tableSignature='';
+// ----- V7.9.0 chip case -----
+const CASE_KEY='lePokerstarsCaseV790';let sharedChips=jsonLoad(CASE_KEY,null),caseSignature='';CHIP_CASE=readCase(sharedChips);
+function useChips(chips){if(JSON.stringify(chips)===JSON.stringify(sharedChips))return;sharedChips=chips;try{chips?localStorage.setItem(CASE_KEY,JSON.stringify(chips)):localStorage.removeItem(CASE_KEY)}catch(e){}CHIP_CASE=readCase(chips);renderLive()}
+function caseAdmin(){return nameKey($('#p5Name').value)==='majo'}
+function caseInputs(){return [...document.querySelectorAll('[data-chip]')]}
+function showCaseTotal(){const list=caseInputs().map(i=>({v:+i.dataset.chip,n:Math.max(0,Math.floor(+i.value||0))}));$('#caseTotal').textContent=`${formatNum(list.reduce((a,c)=>a+c.n,0))} Chips und Plaques, zusammen ${formatNum(list.reduce((a,c)=>a+c.n*c.v,0))} Punkte`}
+function renderCase(){const admin=caseAdmin(),running=!!activeState(),sig=[caseKey(),admin,running].join('|');if(sig===caseSignature)return;caseSignature=sig;const edit=admin&&!running;$('#caseRows').innerHTML=CHIP_CASE.map(c=>`<label class="caseRow">${chipCell(c.v,true)}<input type="number" inputmode="numeric" min="0" max="2000" value="${c.n}" data-chip="${c.v}" aria-label="Anzahl ${formatNum(c.v)}er" ${edit?'':'disabled'}></label>`).join('');$('#caseSave').hidden=!edit;$('#caseReset').hidden=!edit||!sharedChips;$('#caseHint').textContent=running?'Während eines laufenden Timers bleibt der Bestand fest.':admin?'Anzahl ändern und speichern. Der Bestand gilt für alle Geräte.':'Nur MaJo kann den Bestand ändern.';showCaseTotal()}
+async function saveCase(){const list=caseInputs(),bad=list.find(i=>i.value.trim()===''||!Number.isInteger(+i.value)||+i.value<0||+i.value>2000),say=t=>{$('#caseMessage').textContent=t};if(bad){say(`Bitte bei ${formatNum(+bad.dataset.chip)} eine ganze Zahl von 0 bis 2.000 eintragen.`);bad.focus();return}const chips=Object.fromEntries(list.map(i=>[i.dataset.chip,+i.value]));if(!chips[1000]){say('Ohne 1.000er lässt sich der erste Small Blind nicht bezahlen.');return}const same=DEFAULT_CASE.every(c=>chips[c.v]===c.n);await changeShared(d=>d.timer?undefined:{chips:same?null:chips},'Bestand gespeichert. Startstacks und Wechselplan rechnen jetzt damit.','#caseMessage')}
+$('#caseSave').addEventListener('click',saveCase);$('#caseRows').addEventListener('input',showCaseTotal);$('#p5Name').addEventListener('input',()=>renderCase());
+$('#caseReset').addEventListener('click',()=>{if(confirm('Bestand auf die gezählten Werte vom 2. Januar 2027 zurücksetzen? Das gilt für alle Geräte.'))changeShared(d=>d.timer?undefined:{chips:null},'Gezählter Bestand wiederhergestellt.','#caseMessage')});
 const nameKey=n=>String(n).trim().toLocaleLowerCase('de-DE'),cleanName=n=>String(n||'').trim().replace(/\s+/g,' ').slice(0,24),escHtml=v=>String(v).replace(/[&<>"']/g,m=>`&#${m.charCodeAt(0)};`);
 // Without a running timer a list is forgotten three days after its last change, so last week's players do not linger.
 function freshTable(t,timer){const ok=t&&(timerIsActive(timer)||serverNow()-(+t.at||0)<TABLE_MAX_AGE);return{players:ok&&Array.isArray(t.players)?t.players:[],dealer:ok&&t.dealer||null,at:ok?t.at:0}}
@@ -139,7 +156,7 @@ function rosterOn(t=currentTable()){return t.players.length>=2}
 // Latest elimination first; the place follows from how many players are still in or went out later.
 function placings(t){const out=t.players.filter(p=>p.out).sort((a,b)=>b.out-a.out),alive=alivePlayers(t).length;return out.map((p,i)=>({...p,place:alive+i+1}))}
 function addNames(t,names){const players=[...t.players];for(const raw of names){const name=cleanName(raw);if(name&&players.length<15&&!players.some(p=>nameKey(p.name)===nameKey(name)))players.push({name,out:0})}return{...t,players}}
-function renderTable(){const t=currentTable(),running=!!activeState(),on=rosterOn(t),sig=JSON.stringify([t.players,t.dealer,running]);renderRosterImport();if(sig===tableSignature)return;tableSignature=sig;
+function renderTable(){const t=currentTable(),running=!!activeState(),on=rosterOn(t),sig=JSON.stringify([t.players,t.dealer,running]);renderRosterImport();renderCase();if(sig===tableSignature)return;tableSignature=sig;
  $('#pPlayers').disabled=on;$('#rosterHint').hidden=!on;$('#rosterClear').hidden=!t.players.length;$('#rosterCount').textContent=t.players.length?`${t.players.length} Spieler${on?'':' · ab zwei Namen wird die Liste verwendet'}`:'Noch keine Namen. Ohne Liste gilt einfach die Spielerzahl oben.';
  $('#rosterList').innerHTML=t.players.map(p=>`<span class="rosterName">${escHtml(p.name)}<button type="button" data-roster-remove="${escHtml(nameKey(p.name))}" aria-label="${escHtml(p.name)} entfernen">✕</button></span>`).join('');
  if(on&&!running){const c=tournamentConfig(),n=t.players.length;saveTournamentConfig({players:n,expectedRebuys:Math.min(n,c.expectedRebuys)});jsonSave(LIVE_KEY,{start:n,remaining:Math.max(1,alivePlayers(t).length)})}
@@ -256,7 +273,7 @@ function setPlayers(n){const c=tournamentConfig();if(n===c.players)return;if(act
  const d=liveState();saveTournamentConfig({players:n,expectedRebuys:Math.min(n,c.expectedRebuys)});jsonSave(LIVE_KEY,{start:n,remaining:remainingAfter(c.players,d.remaining,n)});renderLive()}
 // A plan is only shown while it matches the current settings.
 let planFor='';
-function planKey(players,rebuy,expected,end){return [players,rebuy,expected,Math.floor(end/60000)].join('|')}
+function planKey(players,rebuy,expected,end){return [players,rebuy,expected,Math.floor(end/60000),caseKey()].join('|')}
 function dropOldPlan(){if($('#planResult').hidden||!planFor||activeState())return;const c=tournamentConfig();if(planKey(c.players,c.rebuy,c.expectedRebuys,c.end)!==planFor){$('#planResult').hidden=true;markNextStep()}}
 function rebuyChanged(){if(activeState())return;const c=tournamentConfig(),rebuy=$('#pRebuy').value==='yes';saveTournamentConfig({rebuy,expectedRebuys:rebuy?Math.max(0,Math.min(c.players,Math.floor(+$('#pRebuys').value||0))):0});showRebuyInputs(tournamentConfig());renderLive()}
 function applyPlanConfig(p){const s=activeState();if(!s){saveTournamentConfig(p);renderLive();return}if(!!s.rebuy===p.rebuy&&(+s.expectedRebuys||0)===p.expectedRebuys)return;if(confirm('Es läuft ein gemeinsamer Timer. Die Rebuy-Angaben aus diesem Plan für alle Geräte übernehmen?'))changeSharedTimer(v=>timerIsActive(v)?{...v,rebuy:p.rebuy,expectedRebuys:p.expectedRebuys}:undefined)}
@@ -307,7 +324,7 @@ function renderReplay(){const hs=replayHands(),h=hs[replayIndex];if(!h){$('#repl
 $('#replaySelect').addEventListener('change',()=>{replayIndex=+$('#replaySelect').value||0;replayStep=0;renderReplay()});$('#replayPrev').addEventListener('click',()=>{replayStep--;renderReplay()});$('#replayNext').addEventListener('click',()=>{replayStep++;renderReplay()});
 // refresh replay whenever a hand is saved
 $('#saveCurrentHand').addEventListener('click',()=>setTimeout(()=>{populateReplay();renderReplay()},30));populateReplay();renderReplay();
-function createReport(){const live=liveState(),timer=activeState(),winner=$('#reportWinner').value.trim()||'–',second=$('#reportSecond').value.trim()||'–',third=$('#reportThird').value.trim()||'–',rebuys=Math.max(0,+$('#reportRebuys').value||0),hands=replayHands().length,statsNow=quizStats(),end=timer?.end?new Date(timer.end).toLocaleString('de-DE'):'nicht festgelegt';const text=`LE Pokerstars Pokerabend Manager · Version 7.8.2\nSessionbericht ${new Date().toLocaleString('de-DE')}\n\nGestartete Spieler: ${live.start}\nVerbleibend/bei Abschluss: ${live.remaining}\nRebuys: ${rebuys}\nGeplante Endzeit: ${end}\n\nPlatz 1: ${winner}\nPlatz 2: ${second}\nPlatz 3: ${third}\n\nGespeicherte Hände: ${hands}\nTrainingsaufgaben: ${statsNow.played}, davon richtig: ${statsNow.correct}\n\nNotizen: ${$('#reportNotes').value.trim()||'–'}`;$('#sessionReport').textContent=text;return text}
+function createReport(){const live=liveState(),timer=activeState(),winner=$('#reportWinner').value.trim()||'–',second=$('#reportSecond').value.trim()||'–',third=$('#reportThird').value.trim()||'–',rebuys=Math.max(0,+$('#reportRebuys').value||0),hands=replayHands().length,statsNow=quizStats(),end=timer?.end?new Date(timer.end).toLocaleString('de-DE'):'nicht festgelegt';const text=`LE Pokerstars Pokerabend Manager · Version 7.9.0\nSessionbericht ${new Date().toLocaleString('de-DE')}\n\nGestartete Spieler: ${live.start}\nVerbleibend/bei Abschluss: ${live.remaining}\nRebuys: ${rebuys}\nGeplante Endzeit: ${end}\n\nPlatz 1: ${winner}\nPlatz 2: ${second}\nPlatz 3: ${third}\n\nGespeicherte Hände: ${hands}\nTrainingsaufgaben: ${statsNow.played}, davon richtig: ${statsNow.correct}\n\nNotizen: ${$('#reportNotes').value.trim()||'–'}`;$('#sessionReport').textContent=text;return text}
 $('#createReport').addEventListener('click',createReport);
 // Offers the podium from the player list; names typed by hand are never replaced.
 $('#reportFold').addEventListener('toggle',()=>{const p=podiumOf(currentTable());if(!$('#reportFold').open||!p)return;['#reportWinner','#reportSecond','#reportThird'].forEach((id,i)=>{if(!$(id).value)$(id).value=p[i]})});$('#copyReport').addEventListener('click',async()=>{const t=$('#sessionReport').textContent||createReport();try{await navigator.clipboard.writeText(t);$('#copyReport').textContent='Bericht kopiert ✓';setTimeout(()=>$('#copyReport').textContent='Bericht kopieren',1600)}catch(e){$('#sessionReport').focus()}});
@@ -316,7 +333,7 @@ $('#reportFold').addEventListener('toggle',()=>{const p=podiumOf(currentTable())
 ['#timerPlayers','#timerEnd','#timerStartLevel'].forEach(id=>$(id).disabled=false);
 
 // ----- V7.6.2 update check: phones often keep an old copy of the page. version.json is always read fresh. -----
-const APP_VERSION='7.8.2';
+const APP_VERSION='7.9.0';
 function openVersion(v){const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u)}
 async function checkVersion(atStart=false){try{const v=(await fetch(`version.json?t=${Date.now()}`,{cache:'no-store'}).then(r=>r.ok?r.json():{})).version,newer=!!v&&v.localeCompare(APP_VERSION,undefined,{numeric:true})>0,tried=new URLSearchParams(location.search).get('v');$('#updateBanner').hidden=!newer;if(!newer){if(tried!==null){const u=new URL(location.href);u.searchParams.delete('v');history.replaceState(null,'',u)}return}if(atStart&&tried!==v)openVersion(v);else $('#updateBanner').onclick=()=>openVersion(`${v}-${Date.now()}`)}catch(e){}}
 checkVersion(true);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVersion()});

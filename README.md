@@ -1,11 +1,11 @@
 # LE Pokerstars | Pokerabend Manager
 
-Version 7.8.2 · private Webseite für Pokerabende (HTML, CSS, JavaScript auf GitHub Pages, Supabase als gemeinsamer Onlinespeicher).
+Version 7.9.0 · private Webseite für Pokerabende (HTML, CSS, JavaScript auf GitHub Pages, Supabase als gemeinsamer Onlinespeicher).
 
 ## Bereiche
 
 - **Pokerabend-Planung:** acht kommende Freitage und am Spieltag der heutige Abend, Abstimmung, Terminstatus, Teilnehmer, Ergebnisse, Status und Siegermeldung über WhatsApp, Turnierbericht.
-- **1. Stackgrößen-Rechner:** zentrale Spielerzahl (2 bis 15), Rebuys, Startstacks, Blindplan, Preisgeld, gemeinsame Spielerliste, Dealer-Auslosung mit Namen.
+- **1. Stackgrößen-Rechner:** zentrale Spielerzahl (2 bis 15), Rebuys, Startstacks, Blindplan, Preisgeld, gemeinsame Spielerliste, Dealer-Auslosung mit Namen, Bestand des Chipkoffers.
 - **2. Gemeinsamer Blind-Timer:** Start, Pause, Raucher- und Pullerpause, geplante Pausen, Levelwechsel, Verlängerung und Live-Turnierstatus für alle Geräte.
 - **3. Hilfen & Tipps:** Fachbegriffe, Tipps für Anfänger, Handwertungen, Tisch-Slang.
 - **4. Pokertrainer:** Hand prüfen, Üben, Starthände, Rechner (Push/Fold, Blinds, SPR, ICM), gespeicherte Hände mit Replayer.
@@ -14,7 +14,7 @@ Version 7.8.2 · private Webseite für Pokerabende (HTML, CSS, JavaScript auf Gi
 
 | Speicher | Inhalt |
 |---|---|
-| Supabase, Tabelle `le_poker_state` | Stimmen, Termine, Ergebnisse, Timer, Spielerliste mit Ausgeschiedenen, Dealer-Auslosung; bei laufendem Timer auch Spielerzahl, aktive Spieler und Rebuys |
+| Supabase, Tabelle `le_poker_state` | Stimmen, Termine, Ergebnisse, Timer, Spielerliste mit Ausgeschiedenen, Dealer-Auslosung, geänderter Chipbestand; bei laufendem Timer auch Spielerzahl, aktive Spieler und Rebuys |
 | Nur im jeweiligen Browser | Eigener Name, Planwerte und Live-Status ohne laufenden Timer und ohne Spielerliste, gespeicherte Hände, Trainingsstatistik |
 
 Jede Online-Änderung wird auf den neuesten Stand angewendet und nur gespeichert, wenn inzwischen niemand anders gespeichert hat (Vergleich über `updated_at`). Sonst wird sie automatisch wiederholt.
@@ -27,7 +27,7 @@ Jede Online-Änderung wird auf den neuesten Stand angewendet und nur gespeichert
 
 1. Dateien aus dem Paket ins GitHub-Repository hochladen und vorhandene ersetzen.
 2. Die vorhandene `online-config.js` **nicht** ersetzen oder löschen. Sie fehlt im Paket absichtlich.
-3. Seite auf allen Geräten neu laden und prüfen, ob „Version 7.8.2“ angezeigt wird.
+3. Seite auf allen Geräten neu laden und prüfen, ob „Version 7.9.0“ angezeigt wird.
 
 ## Neu einrichten
 

@@ -196,3 +196,6 @@ body{min-height:100vh}.nextEventHome small{font-weight:500}
 
 /* V7.8.2 chip swaps in the timer */
 .timerChips{margin:12px 6px 4px;padding:10px;border:1px solid #e8b64c;border-radius:10px;font-weight:700}.swapNote{margin-top:3px;color:#ffd98f}
+
+/* V7.9.0 chip case */
+.caseFold{margin-top:18px}.caseRow{display:grid;grid-template-columns:1fr 110px;align-items:center;gap:12px;margin:0;padding:7px 0;border-bottom:1px solid #ffffff18;font-size:1rem}.caseRow input{margin:0;text-align:right}.caseRow input:disabled{background:transparent;border-color:transparent;opacity:1;-webkit-text-fill-color:#fff}.caseTotal{font-weight:800;margin:12px 0}
