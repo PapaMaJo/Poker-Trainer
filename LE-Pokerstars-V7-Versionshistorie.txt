@@ -264,3 +264,13 @@ Plausibilitätsprüfung:
 - Spielerliste und Spielerzahl laufen auch bei gleichzeitigen Eingaben nicht mehr auseinander.
 - Verständlicher Hinweis, falls die Onlinedatenbank nicht erreichbar oder pausiert ist.
 Kein neues SQL-Skript nötig.
+
+Version 7.10.0
+Neues Aussehen:
+- Neues Logo: das Völkerschlachtdenkmal aus Pokerchips, mit LE, Tor und Steinrittern.
+- Neue Farben: Schwarz, Grau, Weiß und Orange statt Grün. Der WhatsApp-Knopf bleibt grün, die Chipfarben in den Tabellen sind unverändert.
+- Die letzte Minute eines Levels wird im Timer rot statt gelb angezeigt.
+- Die Chips in der Ecke zeigen jetzt die echten Farben aus dem Koffer und sind leicht durchsichtig.
+- Der Pokertrainer erklärt die Starthände passend zur neuen Farbe („Orange heißt ...“).
+- Das frühere Logo liegt als le-pokerstars-logo-ALT.png bei.
+An Berechnungen, Timer und Abstimmung wurde nichts geändert. Kein neues SQL-Skript nötig.

@@ -1,6 +1,6 @@
 # LE Pokerstars | Pokerabend Manager
 
-Version 7.9.2 · private Webseite für Pokerabende (HTML, CSS, JavaScript auf GitHub Pages, Supabase als gemeinsamer Onlinespeicher).
+Version 7.10.0 · private Webseite für Pokerabende (HTML, CSS, JavaScript auf GitHub Pages, Supabase als gemeinsamer Onlinespeicher).
 
 ## Bereiche
 
@@ -25,13 +25,13 @@ Ziel sind rund 24 Millionen Chips im Spiel, also etwa 24 Big Blinds im höchsten
 
 ## Dateien
 
-`index.html`, `style.css`, `app.js` (Rechner, Timer, Live-Status, Trainer), `point5-simple.js` (Pokerabend-Planung), `ranges.json`, `version.json` (Versionsnummer für die automatische Aktualisierung; muss zu `APP_VERSION` in `app.js` passen), `online-config.js` (Zugang), `online-store.sql` (Tabelle), drei PNG-Grafiken.
+`index.html`, `style.css`, `app.js` (Rechner, Timer, Live-Status, Trainer), `point5-simple.js` (Pokerabend-Planung), `ranges.json`, `version.json` (Versionsnummer für die automatische Aktualisierung; muss zu `APP_VERSION` in `app.js` passen), `online-config.js` (Zugang), `online-store.sql` (Tabelle), drei PNG-Grafiken. `le-pokerstars-logo-ALT.png` ist das frühere Logo als Reserve und wird nicht benutzt.
 
 ## Aktualisieren
 
 1. Dateien aus dem Paket ins GitHub-Repository hochladen und vorhandene ersetzen.
 2. Die vorhandene `online-config.js` **nicht** ersetzen oder löschen. Sie fehlt im Paket absichtlich.
-3. Seite auf allen Geräten neu laden und prüfen, ob „Version 7.9.2“ angezeigt wird.
+3. Seite auf allen Geräten neu laden und prüfen, ob „Version 7.10.0“ angezeigt wird.
 
 ## Neu einrichten
 
